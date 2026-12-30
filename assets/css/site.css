@@ -1,0 +1,21 @@
+/* ==========================================================================
+   AMRITE COLLECTIONS — Site-wide CSS (imports all partials)
+   ========================================================================== */
+
+@import url('01-base.css');
+@import url('02-layout.css');
+@import url('03-typography.css');
+@import url('04-forms.css');
+@import url('05-pages.css');
+
+/* ==========================================================================
+   Utility classes & final adjustments
+   ========================================================================== */
+
+body { -webkit-tap-highlight-color: transparent; }
+
+/* Focus visible enhancements */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+
+/* Loading state */
+button:disabled, input:disabled { opacity: 0.65; cursor: not-allowed; }
