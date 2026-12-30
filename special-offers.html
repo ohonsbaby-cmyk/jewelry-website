@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMRITE COLLECTIONS — Special Offers</title>
+  <meta name="description" content="Special offers and sales at Amrite Collections">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/01-base.css">
+  <link rel="stylesheet" href="assets/css/02-layout.css">
+  <link rel="stylesheet" href="assets/css/03-typography.css">
+  <link rel="stylesheet" href="assets/css/04-forms.css">
+  <link rel="stylesheet" href="assets/css/05-pages.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/brand/favicon.png">
+  <meta name="theme-color" content="#4B064E">
+</head>
+<body>
+
+  <!-- Skip link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ======================================================================
+     HEADER
+     ====================================================================== -->
+  <header class="header" id="main-header">
+    <div class="header__wrap" id="header-wrap">
+      <div class="container">
+        <a class="header__logo" href="index.html" aria-label="Amrite Collections — Home">
+          <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+            <path d="M300 100 L300 500 C300 400 500 300 500 200 L100 200 L100 300 C200 300 200 400 300 400 Z M300 150 L300 450 M150 300 L450 300 M300 250 L300 350" stroke="var(--gold)" stroke-width="2" fill="none"/>
+          </svg>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <button class="nav__item nav__extra" aria-label="Menu (mobile)">
+            <span class="icon icon--gold">☰</span>
+          </button>
+          <ul class="nav__list">
+            <li class="nav__item"><a class="nav__link" href="index.html">HOME</a></li>
+            <li class="nav__item"><a class="nav__link" href="shop.html">SHOP</a></li>
+            <li class="nav__item"><a class="nav__link" href="collections.html">COLLECTIONS</a></li>
+            <li class="nav__item"><a class="nav__link" href="new-arrivals.html">NEW ARRIVALS</a></li>
+            <li class="nav__item"><a class="nav__link" href="about.html">ABOUT US</a></li>
+            <li class="nav__item"><a class="nav__link" href="contact.html">CONTACT</a></li>
+          </ul>
+          <div class="nav__extra">
+            <a class="nav__link" href="cart.html" title="Shopping bag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6V13a9 9 0 0 0 9 9h5a5 5 0 0 0 5-5V6l-3-4z"/><path d="M18 8l6 6m0-6l-6 6"/></svg>
+              <span class="sr-only">Shopping bag</span>
+            </a>
+            <a class="nav__link" href="wishlist.html" title="Wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1l4 4L23 7"/></svg>
+              <span class="sr-only">Wishlist</span>
+            </a>
+            <a class="nav__link nav__link--active" href="whatsapp.html" title="WhatsApp ordering">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="21" r="1"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+     SPECIAL OFFERS PAGE CONTENT
+     ====================================================================== -->
+  <main id="main-content" class="site-main">
+    <section class="section section--plum" id="main-content">
+      <div class="container">
+        <div class="section__heading">
+          <span class="eyebrow">SPECIAL OFFERS</span>
+          <h2 class="display">Special Offers</h2>
+        </div>
+
+        <div class="promo">
+          <div class="promo__bg"></div>
+          <div class="container">
+            <h2 class="promo__heading display">Find Your Sparkle at Stunning Prices</h2>
+            <p class="promo__lead lead--light">"Beautiful accessories that make every moment special — now at exceptional value."</p>
+            <div class="promo__actions">
+              <a class="promo__action btn btn--gold btn--lg" href="shop.html">SHOP SALE ITEMS</a>
+              <a class="promo__action btn btn--outline-light btn--lg" href="collections.html">VIEW ALL COLLECTIONS</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="products__filters" style="margin: 48px 0 32px;">
+          <span class="eyebrow">Filter by Category</span>
+          <div class="filter__chip active" data-filter="all">All On Sale</div>
+          <div class="filter__chip" data-filter="necklaces">Necklaces</div>
+          <div class="filter__chip" data-filter="earrings">Earrings</div>
+          <div class="filter__chip" data-filter="bracelets">Bracelets</div>
+          <div class="filter__chip" data-filter="rings">Rings</div>
+        </div>
+
+        <div class="products__grid products__grid--desktop" id="specialOffersGrid">
+          <!-- Products will be rendered by data.js -->
+        </div>
+
+        <div class="products__empty" style="display: none;">
+          <p>No special offers available at this time.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+     JAVASCRIPT DATA INJECTION
+     ====================================================================== -->
+    <script>window.AMRITE = window.AMRITE || {};</script>
+    <script src="assets/js/data.js" defer></script>
+
+    <!-- ======================================================================
+     MAIN SCRIPT
+     ====================================================================== -->
+    <script src="assets/js/main.js" defer></script>
+
+    <script>
+      // Render special offers products (those tagged as sale)
+      var grid = document.getElementById('specialOffersGrid');
+      if (!grid) return;
+
+      var data = window.AMRITE || {};
+      var products = data.PRODUCTS || [];
+
+      function renderSpecialOffers(filter) {
+        var filtered = filter === 'all'
+          ? products.filter(function (p) { return p.tags && p.tags.includes('sale'); })
+          : products.filter(function (p) { return p.category === filter && p.tags && p.tags.includes('sale'); });
+
+        if (filtered.length === 0) {
+          grid.parentElement.querySelector('.products__empty').style.display = 'block';
+          grid.innerHTML = '';
+          return;
+        }
+
+        grid.parentElement.querySelector('.products__empty').style.display = 'none';
+        grid.innerHTML = '';
+
+        filtered.forEach(function (prod) {
+          var card = document.createElement('article');
+          card.className = 'product__card';
+          card.innerHTML = '<img class="product__card__img" src="' + prod.image + '" alt="' + prod.alt + '">' +
+            '<div class="product__card__info">' +
+            '<div class="product__card__name">' + prod.name + '</div>' +
+            '<div class="product__card__price">' +
+            '<span>' + (prod.price || '₦' + Math.random().toLocaleString()) + '</span>' +
+            (prod.oldPrice ? '<del>' + prod.oldPrice + '</del>' : '') +
+            '</div>' +
+            (prod.tags && prod.tags.includes('bestseller') ? '<span class="badge tag--bestseller">Best Seller</span>' : '') +
+            '</div>' +
+            '<div class="product__card__wishlist" aria-label="Add to wishlist">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1l4 4L23 7"/></svg>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      renderSpecialOffers('all');
+
+      var chips = document.querySelectorAll('.filter__chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+          renderSpecialOffers(chip.getAttribute('data-filter'));
+        });
+      });
+    </script>
+  </body>
+</html>
