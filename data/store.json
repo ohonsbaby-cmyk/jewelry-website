@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-31T00:00:00.000Z",
+  "settings": {
+    "announcement": "Royal classic jewellery & accessories",
+    "lowStockThreshold": 3,
+    "hero": {
+      "eyebrow": "Royal Classic Luxury · Lagos, Nigeria",
+      "title1": "Timeless Elegance.",
+      "title2": "Beautifully Yours.",
+      "lead": "Discover exquisite jewellery and beautiful accessories that celebrate your style, confidence and individuality — thoughtfully selected to bring a little luxury to every day.",
+      "cta1Label": "EXPLORE COLLECTION",
+      "cta1Href": "collections.html",
+      "cta2Label": "SHOP NOW",
+      "cta2Href": "shop.html",
+      "image": "assets/img/hero-model.webp",
+      "imageSm": "",
+      "alt": "Portrait of a woman wearing layered necklaces, earrings and a bracelet against a soft purple backdrop — editorial hero image"
+    },
+    "promo": {
+      "eyebrow": "The Amrite Edit",
+      "title": "A Little Sparkle.",
+      "emphasis": "A Lot of Elegance.",
+      "lead": "Find beautiful accessories that make every moment special.",
+      "cta1Label": "SHOP THE COLLECTION",
+      "cta1Href": "shop.html",
+      "cta2Label": "EXPLORE COLLECTIONS",
+      "cta2Href": "collections.html",
+      "image": "assets/img/editorial/editorial-gold.webp",
+      "imageSm": ""
+    },
+    "featured": [
+      "p03",
+      "p06",
+      "p07",
+      "p08"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "necklaces",
+      "name": "Necklaces",
+      "image": "assets/img/products/p02.webp",
+      "short": "Layers of light for every neckline.",
+      "long": "From delicate chains to statement layers, discover necklaces chosen to frame the collarbone and finish every look with quiet brilliance.",
+      "imageSm": ""
+    },
+    {
+      "slug": "earrings",
+      "name": "Earrings",
+      "image": "assets/img/products/p03.webp",
+      "short": "Finishing touches that catch the light.",
+      "long": "Sculptural drops, refined hoops and luminous studs — the finishing touch that turns an outfit into a moment.",
+      "imageSm": ""
+    },
+    {
+      "slug": "bracelets",
+      "name": "Bracelets",
+      "image": "assets/img/products/p05.webp",
+      "short": "Quiet details for wrist and gesture.",
+      "long": "Beautifully considered bracelets that add polish to every gesture, whether worn alone or layered with intention.",
+      "imageSm": ""
+    },
+    {
+      "slug": "bangles",
+      "name": "Bangles",
+      "image": "assets/img/products/p14.webp",
+      "short": "Golden circles with a story to tell.",
+      "long": "Classic bangles with a touch of brilliance — beautiful worn alone as a quiet signature or stacked for special occasions.",
+      "imageSm": ""
+    },
+    {
+      "slug": "rings",
+      "name": "Rings",
+      "image": "assets/img/products/p06.webp",
+      "short": "Small statements, beautifully considered.",
+      "long": "A collection of rings for marking moments, celebrating milestones and adding a considered touch of sparkle to the everyday.",
+      "imageSm": ""
+    },
+    {
+      "slug": "wristwatches",
+      "name": "Wristwatches",
+      "image": "assets/img/products/p07.webp",
+      "short": "Timeless function, gracefully styled.",
+      "long": "Elegant wristwatches that pair practicality with poise — a graceful companion from morning engagements to evening celebrations.",
+      "imageSm": ""
+    },
+    {
+      "slug": "perfumes",
+      "name": "Perfumes",
+      "image": "assets/img/products/p08.webp",
+      "short": "An invisible signature, warmly remembered.",
+      "long": "Fragrance is the finishing accessory you wear all day. Explore perfumes selected to become part of your personal signature.",
+      "imageSm": ""
+    },
+    {
+      "slug": "brooches",
+      "name": "Brooches",
+      "image": "assets/img/products/p09.webp",
+      "short": "A final flourish of refinement.",
+      "long": "A brooch is a small, expressive detail with timeless appeal. Pin one to a lapel, scarf or bag for an instant note of distinction.",
+      "imageSm": ""
+    },
+    {
+      "slug": "fashion-accessories",
+      "name": "Fashion Accessories",
+      "image": "assets/img/products/p10.webp",
+      "short": "The finishing pieces that complete your look.",
+      "long": "From elegant bags to considered finishing touches, discover accessories that bring the whole look together with ease.",
+      "imageSm": ""
+    }
+  ],
+  "products": [
+    {
+      "id": "p01",
+      "name": "Product Name Placeholder 01",
+      "category": "necklaces",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "bestseller"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Gold-tone necklace set arranged on a soft white surface — placeholder product photography",
+      "keywords": [
+        "necklace",
+        "necklaces",
+        "gold",
+        "chain",
+        "pendant",
+        "layer",
+        "set"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p01.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p01.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p02",
+      "name": "Product Name Placeholder 02",
+      "category": "necklaces",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "new"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Delicate gold-tone chain displayed on a white jewellery stand — placeholder product photography",
+      "keywords": [
+        "necklace",
+        "necklaces",
+        "gold",
+        "chain",
+        "delicate",
+        "minimal"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p02.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p02.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p03",
+      "name": "Product Name Placeholder 03",
+      "category": "earrings",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "bestseller",
+        "sale"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Ornate gold-tone chandelier earrings styled on champagne silk — placeholder product photography",
+      "keywords": [
+        "earrings",
+        "earring",
+        "gold",
+        "drop",
+        "chandelier",
+        "statement"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p03.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p03.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p04",
+      "name": "Product Name Placeholder 04",
+      "category": "earrings",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "bestseller"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Pair of crystal-set gold-tone hoops on a pale satin background — placeholder product photography",
+      "keywords": [
+        "earrings",
+        "earring",
+        "hoops",
+        "hoop",
+        "gold",
+        "crystal",
+        "studs"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p04.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p04.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p05",
+      "name": "Product Name Placeholder 05",
+      "category": "bracelets",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "sale"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Ornate gold-tone bracelet with dark stones on a reflective white surface — placeholder product photography",
+      "keywords": [
+        "bracelet",
+        "bracelets",
+        "gold",
+        "chain",
+        "stones",
+        "wrist"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p05.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p05.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p06",
+      "name": "Product Name Placeholder 06",
+      "category": "rings",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "bestseller"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Gold-tone ring with a clear stone on a white display pedestal — placeholder product photography",
+      "keywords": [
+        "ring",
+        "rings",
+        "gold",
+        "stone",
+        "solitaire",
+        "gem"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p06.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p06.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p07",
+      "name": "Product Name Placeholder 07",
+      "category": "wristwatches",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "bestseller"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Rose-gold-tone wristwatch worn on a wrist — placeholder product photography",
+      "keywords": [
+        "watch",
+        "watches",
+        "wristwatch",
+        "wristwatches",
+        "rose gold",
+        "timepiece"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p07.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p07.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p08",
+      "name": "Product Name Placeholder 08",
+      "category": "perfumes",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "new",
+        "sale"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Sculptural gold-tone perfume bottle on a warm wooden stand — placeholder product photography",
+      "keywords": [
+        "perfume",
+        "perfumes",
+        "fragrance",
+        "scent",
+        "gold",
+        "bottle"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p08.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p08.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p09",
+      "name": "Product Name Placeholder 09",
+      "category": "brooches",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "new"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Gold-tone flower brooch with delicate petals on an ivory surface — placeholder product photography",
+      "keywords": [
+        "brooch",
+        "brooches",
+        "pin",
+        "gold",
+        "flower",
+        "lapel"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p09.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p09.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p10",
+      "name": "Product Name Placeholder 10",
+      "category": "fashion-accessories",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "bestseller",
+        "sale"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Flat lay of gold-tone heels, clutch bag and jewellery — placeholder product photography",
+      "keywords": [
+        "accessories",
+        "fashion accessories",
+        "clutch",
+        "bag",
+        "heels",
+        "flat lay",
+        "gold"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p10.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p10.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p11",
+      "name": "Product Name Placeholder 11",
+      "category": "fashion-accessories",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "new",
+        "sale"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Woman holding a cream clutch bag while wearing layered gold-tone necklaces — placeholder product photography",
+      "keywords": [
+        "accessories",
+        "fashion accessories",
+        "clutch",
+        "bag",
+        "gold",
+        "occasion"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p11.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p11.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p12",
+      "name": "Product Name Placeholder 12",
+      "category": "earrings",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "new"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Textured gold-tone hoop earrings with a pearl accent resting on soft white fabric — placeholder product photography",
+      "keywords": [
+        "earrings",
+        "earring",
+        "hoops",
+        "hoop",
+        "gold",
+        "pearl",
+        "everyday"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p12.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p12.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p13",
+      "name": "Product Name Placeholder 13",
+      "category": "necklaces",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "bestseller"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Layered gold-tone necklaces draped over a pale teacup — placeholder product photography",
+      "keywords": [
+        "necklace",
+        "necklaces",
+        "gold",
+        "layered",
+        "pendant",
+        "chain"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p13.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p13.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p14",
+      "name": "Product Name Placeholder 14",
+      "category": "bangles",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "bestseller",
+        "sale"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Gold-tone bangle with light stones presented in a jewellery box — placeholder product photography",
+      "keywords": [
+        "bangle",
+        "bangles",
+        "bracelet",
+        "gold",
+        "crystal",
+        "gift",
+        "box"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p14.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p14.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p15",
+      "name": "Product Name Placeholder 15",
+      "category": "rings",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "new",
+        "sale"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Sculptural gold-tone ring resting on warm silk fabric — placeholder product photography",
+      "keywords": [
+        "ring",
+        "rings",
+        "gold",
+        "statement",
+        "silk",
+        "sculptural"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p15.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p15.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "id": "p16",
+      "name": "Product Name Placeholder 16",
+      "category": "wristwatches",
+      "price": 0,
+      "oldPrice": 0,
+      "tags": [
+        "new"
+      ],
+      "status": "available",
+      "stock": 12,
+      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
+      "alt": "Gold-tone wristwatch styled with gold bead strands on a warm tray — placeholder product photography",
+      "keywords": [
+        "watch",
+        "watches",
+        "wristwatch",
+        "wristwatches",
+        "gold",
+        "bead",
+        "classic"
+      ],
+      "media": [
+        {
+          "lg": "assets/img/products/p16.webp",
+          "sm": ""
+        }
+      ],
+      "image": "assets/img/products/p16.webp",
+      "imageSm": "",
+      "createdAt": "2026-12-31T00:00:00.000Z",
+      "updatedAt": "2026-12-31T00:00:00.000Z"
+    }
+  ]
+}

@@ -25,6 +25,11 @@ CATEGORIES = [
         "long": "Beautifully considered bracelets that add polish to every gesture, whether worn alone or layered with intention.",
     },
     {
+        "slug": "bangles", "name": "Bangles", "image": "assets/img/products/p14.webp",
+        "short": "Golden circles with a story to tell.",
+        "long": "Classic bangles with a touch of brilliance \u2014 beautiful worn alone as a quiet signature or stacked for special occasions.",
+    },
+    {
         "slug": "rings", "name": "Rings", "image": "assets/img/products/p06.webp",
         "short": "Small statements, beautifully considered.",
         "long": "A collection of rings for marking moments, celebrating milestones and adding a considered touch of sparkle to the everyday.",
@@ -81,8 +86,8 @@ _PRODUCTS_RAW = [
      ["earrings", "earring", "hoops", "hoop", "gold", "pearl", "everyday"]),
     ("p13", "necklaces", ["bestseller"], "Layered gold-tone necklaces draped over a pale teacup — placeholder product photography",
      ["necklace", "necklaces", "gold", "layered", "pendant", "chain"]),
-    ("p14", "bracelets", ["bestseller", "sale"], "Gold-tone bracelet with light stones presented in a jewellery box — placeholder product photography",
-     ["bracelet", "bracelets", "gold", "crystal", "gift", "box"]),
+    ("p14", "bangles", ["bestseller", "sale"], "Gold-tone bangle with light stones presented in a jewellery box — placeholder product photography",
+     ["bangle", "bangles", "bracelet", "gold", "crystal", "gift", "box"]),
     ("p15", "rings", ["new", "sale"], "Sculptural gold-tone ring resting on warm silk fabric — placeholder product photography",
      ["ring", "rings", "gold", "statement", "silk", "sculptural"]),
     ("p16", "wristwatches", ["new"], "Gold-tone wristwatch styled with gold bead strands on a warm tray — placeholder product photography",
@@ -109,7 +114,7 @@ SIGNATURE_IDS = ["p03", "p06", "p07", "p08"]
 
 SEARCH_PAGES = [
     {"title": "Shop All", "url": "shop.html", "keywords": "shop all jewellery accessories products catalogue boutique"},
-    {"title": "Collections", "url": "collections.html", "keywords": "collections necklaces earrings bracelets rings watches perfumes brooches fashion accessories categories"},
+    {"title": "Collections", "url": "collections.html", "keywords": "collections necklaces earrings bracelets bangles rings watches perfumes brooches fashion accessories categories"},
     {"title": "New Arrivals", "url": "new-arrivals.html", "keywords": "new arrivals latest just in fresh"},
     {"title": "Best Sellers", "url": "best-sellers.html", "keywords": "best sellers signature popular loved pieces"},
     {"title": "Special Offers", "url": "special-offers.html", "keywords": "special offers sale deals discounts offers"},

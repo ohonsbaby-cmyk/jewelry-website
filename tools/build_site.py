@@ -120,7 +120,7 @@ def breadcrumb_bar(trail):
 
 
 def grid_note(text, light=False):
-    return '<p class="grid-note%s">%s</p>' % (" grid-note--light" if light else "", text)
+    return '<p class="grid-note%s" data-placeholder-note>%s</p>' % (" grid-note--light" if light else "", text)
 
 
 def cat_card(c):
@@ -153,14 +153,14 @@ def benefits_section(eyebrow, title, lead="", soft=True, extra_cls=""):
 def promo_section():
     return (
         '<section class="promo" aria-label="The Amrite Collections edit">'
-        '<div class="promo__bg" aria-hidden="true"></div>'
+        '<div class="promo__bg" id="promo-bg" aria-hidden="true"></div>'
         '<div class="container"><div class="promo__inner reveal"><div class="promo__frame">'
-        '<span class="eyebrow eyebrow--light eyebrow--center">The Amrite Edit</span>'
-        '<h2 class="promo__title">A Little Sparkle. <em>A Lot of Elegance.</em></h2>'
-        '<p class="promo__lead">Find beautiful accessories that make every moment special.</p>'
+        '<span class="eyebrow eyebrow--light eyebrow--center" data-promo-eyebrow>The Amrite Edit</span>'
+        '<h2 class="promo__title"><span data-promo-title>A Little Sparkle.</span> <em data-promo-emphasis>A Lot of Elegance.</em></h2>'
+        '<p class="promo__lead" data-promo-lead>Find beautiful accessories that make every moment special.</p>'
         '<div class="promo__actions">'
-        '<a class="btn btn--gold btn--lg" href="shop.html">SHOP THE COLLECTION</a>'
-        '<a class="btn btn--outline-light btn--lg" href="collections.html">EXPLORE COLLECTIONS</a>'
+        '<a class="btn btn--gold btn--lg" href="shop.html" data-promo-cta1>SHOP THE COLLECTION</a>'
+        '<a class="btn btn--outline-light btn--lg" href="collections.html" data-promo-cta2>EXPLORE COLLECTIONS</a>'
         "</div></div></div></div></section>"
     )
 
@@ -199,25 +199,25 @@ def contact_band():
 # ---------------------------------------------------------------------------
 def home_content():
     cats = "".join(cat_card(c) for c in CATEGORIES)
-    sig = product_grid([product_by_id(i) for i in SIGNATURE_IDS], reveal=True)
+    sig = product_grid([product_by_id(i) for i in SIGNATURE_IDS], reveal=True, grid_id="signature-grid")
 
     hero = (
         '<section class="hero" aria-label="Amrite Collections introduction">'
         '<div class="hero__bg" aria-hidden="true"></div>'
         '<div class="container hero__inner">'
         '<div class="hero__copy">'
-        '<span class="eyebrow">Royal Classic Luxury \u00b7 Lagos, Nigeria</span>'
-        '<h1 class="hero__title"><span>Timeless Elegance.</span><em>Beautifully Yours.</em></h1>'
-        '<p class="hero__lead">Discover exquisite jewellery and beautiful accessories that celebrate your style, confidence and individuality \u2014 thoughtfully selected to bring a little luxury to every day.</p>'
+        '<span class="eyebrow" data-hero-eyebrow>Royal Classic Luxury \u00b7 Lagos, Nigeria</span>'
+        '<h1 class="hero__title"><span data-hero-title1>Timeless Elegance.</span><em data-hero-title2>Beautifully Yours.</em></h1>'
+        '<p class="hero__lead" data-hero-lead>Discover exquisite jewellery and beautiful accessories that celebrate your style, confidence and individuality \u2014 thoughtfully selected to bring a little luxury to every day.</p>'
         '<div class="hero__actions">'
-        '<a class="btn btn--primary btn--lg" href="collections.html">EXPLORE COLLECTION</a>'
-        '<a class="btn btn--gold btn--lg" href="shop.html">SHOP NOW</a>'
+        '<a class="btn btn--primary btn--lg" href="collections.html" data-hero-cta1>EXPLORE COLLECTION</a>'
+        '<a class="btn btn--gold btn--lg" href="shop.html" data-hero-cta2>SHOP NOW</a>'
         "</div>"
         '<ul class="hero__meta"><li>Curated Jewellery &amp; Accessories</li><li>Personal WhatsApp Ordering</li><li>Lagos, Nigeria</li></ul>'
         "</div>"
         '<div class="hero__visual">'
         '<div class="hero__frame">'
-        '<img class="hero__img" src="assets/img/hero-model.webp" alt="Portrait of a woman wearing layered necklaces, earrings and a bracelet against a soft purple backdrop — editorial hero image" width="1600" height="2000" fetchpriority="high">'
+        '<img class="hero__img" id="hero-img" src="assets/img/hero-model.webp" alt="Portrait of a woman wearing layered necklaces, earrings and a bracelet against a soft purple backdrop — editorial hero image" width="1600" height="2000" fetchpriority="high">'
         "</div>"
         '<div class="hero__tag">' + icon("diamond") + '<span><span class="hero__tag-title">Elegance Within Your Reach.</span><span class="hero__tag-sub">Amrite Collections</span></span></div>'
         "</div></div></section>"
@@ -236,8 +236,8 @@ def home_content():
         '<section class="section section--white" id="collections">'
         '<div class="container">'
         + section_head("SHOP BY COLLECTION", "Explore Our <em>Collections</em>",
-                       "Eight thoughtfully curated categories \u2014 from statement earrings to finishing accessories \u2014 each chosen to bring a touch of royal polish to your everyday.")
-        + '<div class="cat-grid reveal">' + cats + "</div>"
+                       "Nine thoughtfully curated categories \u2014 from statement earrings to finishing accessories \u2014 each chosen to bring a touch of royal polish to your everyday.")
+        + '<div class="cat-grid reveal" id="home-cat-grid">' + cats + "</div>"
         + '<div class="section-foot"><a class="btn btn--outline" href="collections.html">VIEW ALL COLLECTIONS</a></div>'
         + "</div></section>"
     )
@@ -331,7 +331,7 @@ def shop_content():
                bg="assets/img/editorial/editorial-ivory.webp")
         + breadcrumb_bar([("Home", "index.html"), ("Shop All", None)])
         + '<section class="section section--white"><div class="container">'
-        + '<div class="shop-toolbar"><div class="chips" role="group" aria-label="Filter pieces by category">' + chips + "</div>"
+        + '<div class="shop-toolbar"><div class="chips" id="shop-chips" role="group" aria-label="Filter pieces by category">' + chips + "</div>"
         + '<div class="shop-toolbar__right">'
         + '<span class="shop-toolbar__count" aria-live="polite">Showing <strong id="shop-count">%d</strong> pieces</span>' % len(PRODUCTS)
         + '<label class="sr-only" for="shop-sort">Sort pieces</label>'
@@ -347,7 +347,7 @@ def shop_content():
     )
 
 
-def collections_content():
+def collections_inner():
     chips = "".join('<a class="chip" href="#%s">%s</a>' % (c["slug"], esc(c["name"])) for c in CATEGORIES)
     blocks = ""
     for i, c in enumerate(CATEGORIES, 1):
@@ -358,17 +358,26 @@ def collections_content():
             + '<div><span class="eyebrow">Collection %02d</span><h2 class="cat-section__title" id="cat-%s">%s</h2></div>' % (i, c["slug"], esc(c["name"]))
             + '<div class="cat-section__desc"><p>%s</p><p style="margin-top:10px"><a class="text-link cat-section__more" href="shop.html?category=%s">SHOP %s ' % (esc(c["long"]), c["slug"], esc(c["name"]).upper()) + icon("arrow-right") + "</a></p></div>"
             + "</div>"
-            + product_grid(items, reveal=True)
+            + (product_grid(items, reveal=True) if items else
+               '<div class="empty-state cat-section__empty"><span class="empty-state__icon">' + icon("diamond") + '</span><h3 class="empty-state__title">New pieces coming soon</h3>'
+               '<p class="empty-state__text">This collection is being prepared. Message us on WhatsApp to hear first when new pieces arrive.</p>'
+               '<div class="empty-state__actions"><a class="btn btn--outline" href="' + wa("Hello Amrite Collections, I\u2019d like to hear when new pieces arrive in your " + c["name"] + " collection.") + '" target="_blank" rel="noopener noreferrer">ASK ON WHATSAPP</a></div></div>')
             + "</section>"
         )
     return (
+        '<nav class="alpha-nav" aria-label="Jump to a collection">' + chips + "</nav>"
+        + blocks
+    )
+
+
+def collections_content():
+    return (
         banner("Curated Categories", "Our <em>Collections</em>",
-               "Eight categories, one philosophy: timeless pieces that bring a little luxury to every day.",
+               "Nine categories, one philosophy: timeless pieces that bring a little luxury to every day.",
                bg="assets/img/editorial/editorial-gold.webp")
         + breadcrumb_bar([("Home", "index.html"), ("Collections", None)])
         + '<section class="section section--white"><div class="container">'
-        + '<nav class="alpha-nav" aria-label="Jump to a collection">' + chips + "</nav>"
-        + blocks
+        + '<div id="collections-root">' + collections_inner() + "</div>"
         + grid_note("<strong>Please note:</strong> all products, names, prices and images shown are placeholders for demonstration.")
         + "</div></section>"
     )
@@ -379,7 +388,11 @@ def listing_content(page_id, eyebrow, title, lead, bg, products, note, empty_tex
         banner(eyebrow, title, lead, bg=bg)
         + breadcrumb_bar([("Home", "index.html"), (title.replace("<em>", "").replace("</em>", ""), None)])
         + '<section class="section section--white"><div class="container">'
-        + product_grid(products, reveal=True)
+        + product_grid(products, reveal=True, grid_id="listing-grid")
+        + '<div class="empty-state" id="listing-empty" hidden><span class="empty-state__icon">' + icon("diamond") + '</span>'
+        + '<h2 class="empty-state__title">' + esc(empty_text or "New pieces are on their way") + '</h2>'
+        + '<p class="empty-state__text">Our boutique team is preparing this edit. Explore all pieces in the meantime, or ask us on WhatsApp for a personal recommendation.</p>'
+        + '<div class="empty-state__actions"><a class="btn btn--primary" href="shop.html">SHOP ALL PIECES</a><a class="btn btn--outline" href="contact.html">CONTACT US</a></div></div>'
         + grid_note(note)
         + (('<div class="section-foot">' + footer_buttons + "</div>") if footer_buttons else "")
         + "</div></section>"
@@ -500,15 +513,17 @@ def product_content():
         '<div id="pdp-main">'
         '<section class="section section--white"><div class="container"><div class="pdp">'
         '<div class="pdp__media"><img class="pdp__img" id="pdp-img" src="%s" alt="%s" width="900" height="1125">' % (p0["image"], esc(p0["alt"]))
-        + '<div class="pdp__badges" id="pdp-badges">' + badges_html(p0) + "</div></div>"
+        + '<div class="pdp__badges" id="pdp-badges">' + badges_html(p0) + "</div>"
+        + '<div class="pdp__thumbs" id="pdp-thumbs" hidden></div></div>'
         '<div class="pdp__info">'
         '<a class="pdp__cat" id="pdp-cat" href="collections.html#necklaces">Necklaces</a>'
         '<h1 class="pdp__title" id="pdp-title">%s</h1>' % esc(p0["name"])
         + '<div class="pdp__prices" id="pdp-prices"><span class="pdp__price">%s</span></div>' % PRICE
-        + '<p class="pdp__note">Placeholder price \u2014 final pricing will be confirmed on WhatsApp before payment.</p>'
+        + '<p class="pdp__stock" id="pdp-stock" hidden></p>'
+        '<p class="pdp__note" id="pdp-price-note">Placeholder price \u2014 final pricing will be confirmed on WhatsApp before payment.</p>'
         '<div class="pdp__rule"></div>'
         '<p class="pdp__desc" id="pdp-desc">%s</p>' % esc(p0["description"])
-        + '<p class="pdp__desc">This is a demonstration piece. The final name, description, materials, sizing and photography will be added here once the Amrite Collections catalogue is ready.</p>'
+        + '<p class="pdp__desc" id="pdp-demo-note">This is a demonstration piece. The final name, description, materials, sizing and photography will be added here once the Amrite Collections catalogue is ready.</p>'
         '<div class="pdp__qtyrow"><span class="pdp__qtylabel" id="pdp-qtylabel">Quantity</span>'
         '<div class="qty" role="group" aria-labelledby="pdp-qtylabel">'
         '<button class="qty__btn" type="button" id="pdp-minus" aria-label="Decrease quantity">' + icon("minus") + "</button>"
@@ -525,7 +540,7 @@ def product_content():
         "<li>" + icon("sparkle") + "Ask questions before you pay \u2014 no payment is taken on this site</li>"
         "<li>" + icon("check") + "Final price, availability and delivery confirmed personally on WhatsApp</li>"
         "</ul>"
-        '<p class="pdp__note" style="margin-top:18px">Sample reference: <span id="pdp-sku">%s</span> &nbsp;\u00b7&nbsp; Category: <span id="pdp-meta-cat">%s</span></p>' % (p0["id"].upper(), category_by_slug(p0["category"])["name"])
+        '<p class="pdp__note" style="margin-top:18px">Product reference: <span id="pdp-sku">%s</span> &nbsp;\u00b7&nbsp; Category: <span id="pdp-meta-cat">%s</span></p>' % (p0["id"].upper(), category_by_slug(p0["category"])["name"])
         + "</div></div></div></section>"
         '<section class="section section--soft" id="related-section" hidden><div class="container">'
         + section_head("YOU MAY ALSO LIKE", "Complete the <em>Look</em>", "A few more pieces from the Amrite Collections.")
@@ -591,11 +606,11 @@ def checkout_content():
         '<div class="field field--full"><label for="co-notes">Order Notes (optional)</label><textarea id="co-notes" name="notes" placeholder="Gift note, preferred delivery time, or anything else we should know\u2026"></textarea></div>'
         "</div></div>"
         '<div class="form-section"><h2 class="form-section__title"><span>3</span>Payment &amp; Confirmation</h2>'
-        '<div class="placeholder-note">' + icon("shield") + "<div><strong>No online payment is taken on this website.</strong> When you press the button below, we\u2019ll open WhatsApp with your order summary ready to send. We confirm availability, delivery and payment details with you personally before any money is exchanged.</div></div>"
+        '<div class="placeholder-note">' + icon("shield") + "<div><strong>No online payment is taken on this website.</strong> When you press the button below, your order is saved securely to our order book and WhatsApp opens with your summary ready to send. We confirm availability, delivery and payment details with you personally before any money is exchanged.</div></div>"
         '<div class="checkout-actions">'
         '<button class="btn btn--whatsapp btn--lg btn--full" type="submit">' + wa_icon() + "PLACE ORDER ON WHATSAPP</button>"
         "</div>"
-        '<p class="secure-note" style="margin-top:14px">' + icon("shield") + "Your details are only used to prepare your WhatsApp order message \u2014 nothing is saved on this website.</p>"
+        '<p class="secure-note" style="margin-top:14px">' + icon("shield") + "Your order details are saved securely for our boutique team and used only to prepare and fulfil your order. No card details are collected on this website.</p>"
         '<div class="checkout-status" id="checkout-status" hidden></div>'
         "</div></form></div>"
     )
@@ -646,23 +661,24 @@ def legal_content(kind):
         body = (
             '<p class="legal__updated">Last updated: December 2026</p>'
             "<h2>Overview</h2>"
-            "<p>Amrite Collections respects your privacy. This website is a simple showcase and ordering-aid for our jewellery and accessories. We have deliberately kept data collection to a minimum.</p>"
+            "<p>Amrite Collections respects your privacy. We collect only the information needed to prepare, confirm and deliver your order, and we protect it carefully.</p>"
             "<h2>Information we collect</h2>"
             "<ul>"
-            "<li><strong>Information you choose to share.</strong> When you use our contact, checkout or newsletter forms, the details you enter are used only to prepare a message that opens in WhatsApp on your device. Nothing is sent to or stored on our website servers.</li>"
-            "<li><strong>WhatsApp conversations.</strong> When you message us on WhatsApp, we receive your phone number and the details you share (such as your name, delivery address and order). We use them only to respond to your enquiry and fulfil your order.</li>"
+            "<li><strong>Order details.</strong> When you place an order at checkout, we save your name, phone number, email address (if you provide one), delivery address, city, state, any order notes and the pieces you have chosen. We use this information only to prepare, confirm and fulfil your order.</li>"
+            "<li><strong>Contact and newsletter forms.</strong> These forms prepare a message that opens in WhatsApp on your device. The details you type into those forms are not stored on this website.</li>"
+            "<li><strong>WhatsApp conversations.</strong> When you message us on WhatsApp, we receive your phone number and the details you share. We use them only to respond to your enquiry and fulfil your order.</li>"
             "<li><strong>Browser storage.</strong> Your shopping bag and wishlist are saved in your own browser (local storage) so they are still there when you return. You can clear them at any time by removing the items or clearing your browser data.</li>"
             "</ul>"
-            "<h2>What we do not do</h2>"
+            "<h2>How we protect your information</h2>"
             "<ul>"
-            "<li>We do not process card payments on this website.</li>"
-            "<li>We do not sell or rent your personal information.</li>"
-            "<li>We do not use advertising trackers on this website.</li>"
+            "<li>Order information is stored in encrypted form and is accessible only to authorised Amrite Collections administrators through a password-protected dashboard.</li>"
+            "<li>We do not collect or store card numbers, bank details or mobile-money PINs on this website.</li>"
+            "<li>We do not sell or rent your personal information, and we do not use advertising trackers.</li>"
             "</ul>"
             "<h2>Sharing your information</h2>"
             "<p>We only share the information needed to deliver your order (for example, your delivery details with a courier or dispatch rider). WhatsApp processes messages under its own privacy policy.</p>"
             "<h2>Your choices</h2>"
-            "<p>You may ask us to correct or delete the details you have shared with us on WhatsApp at any time. Contact us on <a href=\"" + WHATSAPP_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">+234 816 888 4379</a>.</p>"
+            "<p>You may ask us to correct or delete the details you have shared with us at any time. Contact us on <a href=\"" + WHATSAPP_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">+234 816 888 4379</a>.</p>"
             "<h2>Changes to this policy</h2>"
             "<p>We may update this policy as our store grows. Any changes will be posted on this page with a new update date.</p>"
         )
@@ -671,7 +687,7 @@ def legal_content(kind):
         body = (
             '<p class="legal__updated">Last updated: December 2026</p>'
             "<h2>About this website</h2>"
-            "<p>Welcome to Amrite Collections. By browsing or ordering from this website you agree to these terms. This website currently presents a demonstration catalogue: product names, descriptions, prices and photographs are clearly marked placeholders and are not final offers.</p>"
+            "<p>Welcome to Amrite Collections. By browsing or ordering from this website you agree to these terms. Any item marked ₦00,000 or \u201cProduct Name Placeholder\u201d is a demonstration placeholder and not a final offer; all other pieces are presented by Amrite Collections as part of its live catalogue.</p>"
             "<h2>Products and prices</h2>"
             "<ul>"
             "<li>All products, prices and availability shown are subject to confirmation.</li>"
@@ -680,12 +696,12 @@ def legal_content(kind):
             "</ul>"
             "<h2>Orders and payment</h2>"
             "<ul>"
-            "<li>Adding items to your bag or submitting a checkout summary does not create a binding order until we confirm it with you.</li>"
+            "<li>Submitting the checkout form saves an order request in our secure order book and opens WhatsApp with your summary. A binding order is only created once we confirm it with you.</li>"
             "<li>No payment is collected on this website. Payment is arranged personally after confirmation on WhatsApp.</li>"
             "<li>Please do not send payment to any account details that have not been confirmed by our official WhatsApp number.</li>"
             "</ul>"
             "<h2>Delivery</h2>"
-            "<p>Delivery options, timelines and costs are agreed with you on WhatsApp before payment. Delivery details shared at checkout are used only to prepare your order message.</p>"
+            "<p>Delivery options, timelines and costs are agreed with you on WhatsApp before payment. Delivery details shared at checkout are stored securely and used only to prepare and fulfil your order.</p>"
             "<h2>Intellectual property</h2>"
             "<p>The Amrite Collections name, logo, written content and design belong to Amrite Collections and may not be copied or reused without permission.</p>"
             "<h2>Contact</h2>"
@@ -710,14 +726,78 @@ def notfound_content():
 
 
 # ---------------------------------------------------------------------------
+# Store seed (the dashboard edits data/store.json; it is only seeded once)
+# ---------------------------------------------------------------------------
+DEFAULT_HERO = {
+    "eyebrow": "Royal Classic Luxury \u00b7 Lagos, Nigeria",
+    "title1": "Timeless Elegance.",
+    "title2": "Beautifully Yours.",
+    "lead": "Discover exquisite jewellery and beautiful accessories that celebrate your style, confidence and individuality \u2014 thoughtfully selected to bring a little luxury to every day.",
+    "cta1Label": "EXPLORE COLLECTION", "cta1Href": "collections.html",
+    "cta2Label": "SHOP NOW", "cta2Href": "shop.html",
+    "image": "assets/img/hero-model.webp", "imageSm": "",
+    "alt": "Portrait of a woman wearing layered necklaces, earrings and a bracelet against a soft purple backdrop \u2014 editorial hero image",
+}
+DEFAULT_PROMO = {
+    "eyebrow": "The Amrite Edit",
+    "title": "A Little Sparkle.",
+    "emphasis": "A Lot of Elegance.",
+    "lead": "Find beautiful accessories that make every moment special.",
+    "cta1Label": "SHOP THE COLLECTION", "cta1Href": "shop.html",
+    "cta2Label": "EXPLORE COLLECTIONS", "cta2Href": "collections.html",
+    "image": "assets/img/editorial/editorial-gold.webp", "imageSm": "",
+}
+DEFAULT_ANNOUNCEMENT = "Royal classic jewellery & accessories"
+
+
+def seed_store():
+    now = "2026-12-31T00:00:00.000Z"
+    cats = [dict(c, imageSm="") for c in CATEGORIES]
+    products = []
+    for p in PRODUCTS:
+        products.append({
+            "id": p["id"], "name": p["name"], "category": p["category"],
+            "price": 0, "oldPrice": 0, "tags": list(p["tags"]),
+            "status": "available", "stock": 12,
+            "description": p["description"], "alt": p["alt"],
+            "keywords": list(p["keywords"]), "media": [{"lg": p["image"], "sm": ""}],
+            "image": p["image"], "imageSm": "",
+            "createdAt": now, "updatedAt": now,
+        })
+    return {
+        "version": 1, "updatedAt": now,
+        "settings": {
+            "announcement": DEFAULT_ANNOUNCEMENT,
+            "lowStockThreshold": 3,
+            "hero": dict(DEFAULT_HERO), "promo": dict(DEFAULT_PROMO),
+            "featured": list(SIGNATURE_IDS),
+        },
+        "categories": cats,
+        "products": products,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Build everything
 # ---------------------------------------------------------------------------
 def build():
-    # data.js
+    reset_store = "--reset-store" in sys.argv
+    store_path = os.path.join(ROOT, "data", "store.json")
+    if reset_store or not os.path.exists(store_path):
+        os.makedirs(os.path.dirname(store_path), exist_ok=True)
+        with open(store_path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(seed_store(), ensure_ascii=False, indent=2) + "\n")
+        print("seeded data/store.json")
+
+    # data.js (fallback seed; live pages hydrate from /api/store on load)
     data = {
         "WHATSAPP_NUMBER": WHATSAPP_NUMBER, "WHATSAPP_URL": WHATSAPP_URL, "SITE_URL": SITE_URL,
         "SOCIAL_LINKS": SOCIAL_LINKS, "PRICE_PLACEHOLDER": PRICE, "CATEGORIES": CATEGORIES,
         "PRODUCTS": PRODUCTS, "SIGNATURE_IDS": SIGNATURE_IDS, "SEARCH_PAGES": SEARCH_PAGES,
+        "SETTINGS": {
+            "announcement": DEFAULT_ANNOUNCEMENT, "lowStockThreshold": 3,
+            "hero": dict(DEFAULT_HERO), "promo": dict(DEFAULT_PROMO),
+        },
     }
     data_js = ("/* ==========================================================================\n"
                "   AMRITE COLLECTIONS \u2014 Site data (generated by tools/build_site.py)\n"
@@ -733,14 +813,14 @@ def build():
 
     pages = [
         dict(rel="index.html", title="AMRITE COLLECTIONS \u2014 Elegance Within Your Reach",
-             desc="Amrite Collections \u2014 royal classic luxury jewellery and fashion accessories. Necklaces, earrings, bracelets, rings, wristwatches, perfumes, brooches and more.",
+             desc="Amrite Collections \u2014 royal classic luxury jewellery and fashion accessories. Necklaces, earrings, bracelets, bangles, rings, wristwatches, perfumes, brooches and more.",
              page_id="home", active="home", content=home_content(),
              extra_head='<link rel="preload" as="image" href="assets/img/hero-model.webp" fetchpriority="high">\n'),
         dict(rel="shop.html", title="Shop All Pieces \u2014 AMRITE COLLECTIONS",
-             desc="Shop jewellery and fashion accessories at Amrite Collections. Filter necklaces, earrings, bracelets, rings, wristwatches, perfumes, brooches and fashion accessories.",
+             desc="Shop jewellery and fashion accessories at Amrite Collections. Filter necklaces, earrings, bracelets, bangles, rings, wristwatches, perfumes, brooches and fashion accessories.",
              page_id="shop", active="shop", content=shop_content()),
         dict(rel="collections.html", title="Collections \u2014 AMRITE COLLECTIONS",
-             desc="Explore the eight Amrite Collections categories: necklaces, earrings, bracelets, rings, wristwatches, perfumes, brooches and fashion accessories.",
+             desc="Explore the nine Amrite Collections categories: necklaces, earrings, bracelets, bangles, rings, wristwatches, perfumes, brooches and fashion accessories.",
              page_id="collections", active="collections", content=collections_content()),
         dict(rel="product.html", title="Product Details \u2014 AMRITE COLLECTIONS",
              desc="View product details and order on WhatsApp at Amrite Collections. Sample catalogue \u2014 final details to be confirmed.",
@@ -800,22 +880,37 @@ def build():
         write_file(pg["rel"], html)
 
     # robots, sitemap, vercel config
-    write_file("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL)
+    write_file("robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: %s/sitemap.xml\n" % SITE_URL)
     urls = ["index.html", "shop.html", "collections.html", "new-arrivals.html", "best-sellers.html",
             "special-offers.html", "about.html", "contact.html", "wishlist.html", "privacy.html", "terms.html"]
     prio = {"index.html": "1.0", "shop.html": "0.9", "collections.html": "0.9"}
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         loc = SITE_URL + "/" + ("" if u == "index.html" else u)
-        sm.append("  <url><loc>%s</loc><lastmod>2026-12-30</lastmod><priority>%s</priority></url>" % (loc, prio.get(u, "0.7")))
+        sm.append("  <url><loc>%s</loc><lastmod>2026-12-31</lastmod><priority>%s</priority></url>" % (loc, prio.get(u, "0.7")))
     sm.append("</urlset>\n")
     write_file("sitemap.xml", "\n".join(sm))
-    write_file("vercel.json", json.dumps({
+    vercel_cfg = {
         "headers": [
             {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800"}]},
-            {"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}]},
-        ]
-    }, indent=2) + "\n")
+            {"source": "/admin", "headers": [{"key": "Cache-Control", "value": "no-store, max-age=0"}, {"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"}]},
+            {"source": "/admin/(.*)", "headers": [{"key": "Cache-Control", "value": "no-store, max-age=0"}, {"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"}]},
+            {"source": "/api/(.*)", "headers": [{"key": "Cache-Control", "value": "no-store, max-age=0"}, {"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"}]},
+            {"source": "/(.*)", "headers": [
+                {"key": "X-Content-Type-Options", "value": "nosniff"},
+                {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+                {"key": "X-Frame-Options", "value": "DENY"},
+                {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()"},
+            ]},
+        ],
+        "rewrites": [
+            {"source": "/admin", "destination": "/admin/index.html"},
+            {"source": "/admin/", "destination": "/admin/index.html"},
+        ],
+        # Saving a product with photos makes several GitHub API calls in one request.
+        "functions": {"api/[...path].js": {"maxDuration": 30}},
+    }
+    write_file("vercel.json", json.dumps(vercel_cfg, indent=2) + "\n")
 
 
 if __name__ == "__main__":

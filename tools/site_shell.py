@@ -2,7 +2,7 @@
 """Amrite Collections — shared HTML shell (sprite, header, footer, overlays)."""
 from site_data import WHATSAPP_URL, CATEGORIES, PRICE
 
-V = "20261230a"
+V = "20261231a"
 
 ICONS = {
     "heart": '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
@@ -76,7 +76,7 @@ def brand(href="index.html", emblem_cls="brand__emblem", emblem_size=58):
 
 def announce():
     return (
-        '<div class="announce"><span class="announce__long">Royal classic jewellery &amp; accessories</span>'
+        '<div class="announce" id="announce"><span class="announce__long" data-announce-text>Royal classic jewellery &amp; accessories</span>'
         '<span class="announce__dot" aria-hidden="true"></span>'
         '<a href="%s" target="_blank" rel="noopener noreferrer">Order via WhatsApp</a></div>' % WHATSAPP_URL
     )
@@ -243,6 +243,7 @@ def page(*, title, desc, page_id, content, active="", extra_head="", body_class=
         "assets/css/03-home.css?v=" + V,
         "assets/css/04-pages.css?v=" + V,
         "assets/css/05-responsive.css?v=" + V,
+        "assets/css/06-live.css?v=" + V,
     ]
     css_html = "".join('<link rel="stylesheet" href="%s">' % c for c in css)
     return (

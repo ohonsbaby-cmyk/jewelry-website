@@ -37,6 +37,13 @@
       "long": "Beautifully considered bracelets that add polish to every gesture, whether worn alone or layered with intention."
     },
     {
+      "slug": "bangles",
+      "name": "Bangles",
+      "image": "assets/img/products/p14.webp",
+      "short": "Golden circles with a story to tell.",
+      "long": "Classic bangles with a touch of brilliance — beautiful worn alone as a quiet signature or stacked for special occasions."
+    },
+    {
       "slug": "rings",
       "name": "Rings",
       "image": "assets/img/products/p06.webp",
@@ -357,7 +364,7 @@
     {
       "id": "p14",
       "name": "Product Name Placeholder 14",
-      "category": "bracelets",
+      "category": "bangles",
       "price": "₦00,000",
       "oldPrice": "₦00,000",
       "tags": [
@@ -365,10 +372,11 @@
         "sale"
       ],
       "image": "assets/img/products/p14.webp",
-      "alt": "Gold-tone bracelet with light stones presented in a jewellery box — placeholder product photography",
+      "alt": "Gold-tone bangle with light stones presented in a jewellery box — placeholder product photography",
       "keywords": [
+        "bangle",
+        "bangles",
         "bracelet",
-        "bracelets",
         "gold",
         "crystal",
         "gift",
@@ -436,7 +444,7 @@
     {
       "title": "Collections",
       "url": "collections.html",
-      "keywords": "collections necklaces earrings bracelets rings watches perfumes brooches fashion accessories categories"
+      "keywords": "collections necklaces earrings bracelets bangles rings watches perfumes brooches fashion accessories categories"
     },
     {
       "title": "New Arrivals",
@@ -473,6 +481,35 @@
       "url": "wishlist.html",
       "keywords": "wishlist saved favourites favorites"
     }
-  ]
+  ],
+  "SETTINGS": {
+    "announcement": "Royal classic jewellery & accessories",
+    "lowStockThreshold": 3,
+    "hero": {
+      "eyebrow": "Royal Classic Luxury · Lagos, Nigeria",
+      "title1": "Timeless Elegance.",
+      "title2": "Beautifully Yours.",
+      "lead": "Discover exquisite jewellery and beautiful accessories that celebrate your style, confidence and individuality — thoughtfully selected to bring a little luxury to every day.",
+      "cta1Label": "EXPLORE COLLECTION",
+      "cta1Href": "collections.html",
+      "cta2Label": "SHOP NOW",
+      "cta2Href": "shop.html",
+      "image": "assets/img/hero-model.webp",
+      "imageSm": "",
+      "alt": "Portrait of a woman wearing layered necklaces, earrings and a bracelet against a soft purple backdrop — editorial hero image"
+    },
+    "promo": {
+      "eyebrow": "The Amrite Edit",
+      "title": "A Little Sparkle.",
+      "emphasis": "A Lot of Elegance.",
+      "lead": "Find beautiful accessories that make every moment special.",
+      "cta1Label": "SHOP THE COLLECTION",
+      "cta1Href": "shop.html",
+      "cta2Label": "EXPLORE COLLECTIONS",
+      "cta2Href": "collections.html",
+      "image": "assets/img/editorial/editorial-gold.webp",
+      "imageSm": ""
+    }
+  }
 };
 })();
