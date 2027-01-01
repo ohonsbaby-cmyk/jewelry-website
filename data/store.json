@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:11:33.187Z",
+  "updatedAt": "2027-01-01T11:14:43.047Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -30,7 +30,6 @@
       "imageSm": ""
     },
     "featured": [
-      "p03",
       "p06",
       "p07",
       "p08"
@@ -138,39 +137,6 @@
         "necklaces"
       ],
       "updatedAt": "2027-01-01T11:09:58.021Z"
-    },
-    {
-      "id": "p03",
-      "name": "Product Name Placeholder 03",
-      "category": "earrings",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "bestseller",
-        "sale"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Ornate gold-tone chandelier earrings styled on champagne silk — placeholder product photography",
-      "keywords": [
-        "earrings",
-        "earring",
-        "gold",
-        "drop",
-        "chandelier",
-        "statement"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p03.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p03.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
     },
     {
       "id": "p04",
