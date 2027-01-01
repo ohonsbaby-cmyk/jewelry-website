@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:16:02.922Z",
+  "updatedAt": "2027-01-01T11:16:08.813Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -133,39 +133,6 @@
         "necklaces"
       ],
       "updatedAt": "2027-01-01T11:09:58.021Z"
-    },
-    {
-      "id": "p11",
-      "name": "Product Name Placeholder 11",
-      "category": "fashion-accessories",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "new",
-        "sale"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Woman holding a cream clutch bag while wearing layered gold-tone necklaces — placeholder product photography",
-      "keywords": [
-        "accessories",
-        "fashion accessories",
-        "clutch",
-        "bag",
-        "gold",
-        "occasion"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p11.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p11.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
     },
     {
       "id": "p15",
