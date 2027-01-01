@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:16:08.813Z",
+  "updatedAt": "2027-01-01T11:16:19.081Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -133,39 +133,6 @@
         "necklaces"
       ],
       "updatedAt": "2027-01-01T11:09:58.021Z"
-    },
-    {
-      "id": "p15",
-      "name": "Product Name Placeholder 15",
-      "category": "rings",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "new",
-        "sale"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Sculptural gold-tone ring resting on warm silk fabric — placeholder product photography",
-      "keywords": [
-        "ring",
-        "rings",
-        "gold",
-        "statement",
-        "silk",
-        "sculptural"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p15.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p15.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
     }
   ]
 }
