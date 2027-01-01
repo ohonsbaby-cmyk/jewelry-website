@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:15:25.419Z",
+  "updatedAt": "2027-01-01T11:15:31.049Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -29,9 +29,7 @@
       "image": "assets/img/editorial/editorial-gold.webp",
       "imageSm": ""
     },
-    "featured": [
-      "p08"
-    ]
+    "featured": []
   },
   "categories": [
     {
@@ -135,39 +133,6 @@
         "necklaces"
       ],
       "updatedAt": "2027-01-01T11:09:58.021Z"
-    },
-    {
-      "id": "p08",
-      "name": "Product Name Placeholder 08",
-      "category": "perfumes",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "new",
-        "sale"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Sculptural gold-tone perfume bottle on a warm wooden stand — placeholder product photography",
-      "keywords": [
-        "perfume",
-        "perfumes",
-        "fragrance",
-        "scent",
-        "gold",
-        "bottle"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p08.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p08.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
     },
     {
       "id": "p11",
