@@ -9,7 +9,7 @@
   <link rel="icon" href="/assets/brand/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/brand/favicon.png">
   <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/admin/assets/admin.css?v=20261231c">
+  <link rel="stylesheet" href="/admin/assets/admin.css?v=20261231d">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="admin-body">
@@ -74,7 +74,7 @@
 
       <div id="login-setup" class="notice notice--warn" hidden>
         <svg class="icon" aria-hidden="true"><use href="#ai-alert"></use></svg>
-        <div><strong>Secure setup is not finished yet.</strong><br>The administrator password, session secret and order key need to be added to this deployment. Follow the “Go-live setup” steps in the project README, then reload this page.</div>
+        <div><strong>Secure setup is not finished yet.</strong><br>Your hosting environment needs the admin password, session secret, order key and GitHub token before this console can open. See the environment variables section of the README, then reload this page.</div>
       </div>
 
       <form id="login-form" class="login__form" novalidate>
@@ -164,6 +164,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/admin/assets/admin.js?v=20261231c" defer></script>
+  <script src="/admin/assets/admin.js?v=20261231d" defer></script>
 </body>
 </html>

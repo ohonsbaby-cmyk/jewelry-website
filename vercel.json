@@ -81,7 +81,34 @@
     }
   ],
   "functions": {
-    "api/[...path].js": {
+    "api/health.js": {
+      "maxDuration": 30
+    },
+    "api/store.js": {
+      "maxDuration": 30
+    },
+    "api/orders.js": {
+      "maxDuration": 30
+    },
+    "api/admin/session.js": {
+      "maxDuration": 30
+    },
+    "api/admin/login.js": {
+      "maxDuration": 30
+    },
+    "api/admin/logout.js": {
+      "maxDuration": 30
+    },
+    "api/admin/data.js": {
+      "maxDuration": 30
+    },
+    "api/admin/products.js": {
+      "maxDuration": 30
+    },
+    "api/admin/settings.js": {
+      "maxDuration": 30
+    },
+    "api/admin/orders.js": {
       "maxDuration": 30
     }
   }

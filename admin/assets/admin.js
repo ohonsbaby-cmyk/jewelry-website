@@ -281,7 +281,9 @@
     let data = null;
     try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
     if (!res.ok) {
-      const err = new Error((data && data.error) || ('The request could not be completed (' + res.status + ').'));
+      const rawErr = data && data.error;
+      const errText = typeof rawErr === 'string' ? rawErr : (rawErr && typeof rawErr.message === 'string' ? rawErr.message : '');
+      const err = new Error(errText || ('The request could not be completed (' + res.status + ').'));
       err.status = res.status;
       err.retryAfter = res.headers.get('Retry-After');
       if (res.status === 401 && !o.noAuthRedirect && path !== 'admin/login') {

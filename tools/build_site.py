@@ -908,7 +908,13 @@ def build():
             {"source": "/admin/", "destination": "/admin/index.html"},
         ],
         # Saving a product with photos makes several GitHub API calls in one request.
-        "functions": {"api/[...path].js": {"maxDuration": 30}},
+        # Every endpoint is an explicit small function (nested /api/admin/* URLs).
+        "functions": {f: {"maxDuration": 30} for f in (
+            "api/health.js", "api/store.js", "api/orders.js",
+            "api/admin/session.js", "api/admin/login.js", "api/admin/logout.js",
+            "api/admin/data.js", "api/admin/products.js", "api/admin/settings.js",
+            "api/admin/orders.js",
+        )},
     }
     write_file("vercel.json", json.dumps(vercel_cfg, indent=2) + "\n")
 

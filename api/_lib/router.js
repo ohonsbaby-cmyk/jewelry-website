@@ -1,7 +1,13 @@
 'use strict';
 
-/* AMRITE COLLECTIONS — single serverless API entry point.
- * Vercel routes every /api/* request here (catch-all function).
+/* AMRITE COLLECTIONS - shared API router.
+ *
+ * The public endpoints and every admin endpoint are exposed as small explicit
+ * Vercel functions under api/ (for example api/store.js and
+ * api/admin/products.js). Each one calls this router with its own route, so
+ * nested URLs such as /api/admin/session work reliably on Vercel's file-system
+ * routing. The local test harness calls the router directly with req.query.path.
+ *
  * Public:  GET /api/store, POST /api/orders, GET /api/health
  * Admin:   /api/admin/session, /login, /logout, /data, /products,
  *          /settings, /orders
@@ -9,11 +15,11 @@
 
 const {
   HttpError, sendJson, sendError, readJson, clientIp, assertSameOrigin
-} = require('./_lib/http');
-const auth = require('./_lib/auth');
-const storeLib = require('./_lib/store');
-const ordersLib = require('./_lib/orders');
-const storage = require('./_lib/storage');
+} = require('./http');
+const auth = require('./auth');
+const storeLib = require('./store');
+const ordersLib = require('./orders');
+const storage = require('./storage');
 
 function getPath(req) {
   if (req.query && req.query.path !== undefined) {
@@ -107,7 +113,7 @@ async function handleAdmin(req, res, method, path, query) {
     return sendJson(res, 200, { ok: true, authenticated: true, expiresAt: Date.now() + auth.SESSION_SECONDS * 1000 });
   }
 
-  /* Everything below requires a signed-in administrator and the CSRF guard. */
+  /* Logout only needs the CSRF guards; clearing a cookie is safe either way. */
   if (path === 'logout' && method === 'POST') {
     assertSameOrigin(req);
     if (!headerOk) throw new HttpError(403, 'Request not allowed.');
@@ -115,6 +121,7 @@ async function handleAdmin(req, res, method, path, query) {
     return sendJson(res, 200, { ok: true });
   }
 
+  /* Everything below requires a signed-in administrator and the CSRF guard. */
   assertSameOrigin(req);
   if (!headerOk) throw new HttpError(403, 'Request not allowed.');
   const session = auth.requireAdmin(req);
@@ -162,21 +169,24 @@ async function handleAdmin(req, res, method, path, query) {
   throw new HttpError(404, 'API route not found.');
 }
 
-module.exports = async function handler(req, res) {
+async function handle(req, res, forcedPath) {
   const method = String(req.method || 'GET').toUpperCase();
-  const path = getPath(req);
+  const path = forcedPath !== undefined ? String(forcedPath || '').replace(/^\/+|\/+$/g, '') : getPath(req);
   const query = getQuery(req);
   try {
-    if (path === 'health' && method === 'GET') {
+    if (path === 'health') {
+      if (method !== 'GET') return methodNotAllowed(res);
       return sendJson(res, 200, { ok: true, service: 'amrite-api', configured: configState() });
     }
 
-    if (path === 'store' && method === 'GET') {
+    if (path === 'store') {
+      if (method !== 'GET') return methodNotAllowed(res);
       const store = await storeLib.readStore();
       return sendJson(res, 200, { ok: true, store: storeLib.publicStore(store) });
     }
 
-    if (path === 'orders' && method === 'POST') {
+    if (path === 'orders') {
+      if (method !== 'POST') return methodNotAllowed(res);
       assertSameOrigin(req);
       const ip = clientIp(req);
       if (orderThrottled(ip)) throw new HttpError(429, 'Too many orders at once. Please try again in a minute.');
@@ -190,7 +200,6 @@ module.exports = async function handler(req, res) {
       return;
     }
 
-    if (path === 'orders' || path === 'store' || path.startsWith('admin/')) return methodNotAllowed(res);
     throw new HttpError(404, 'API route not found.');
   } catch (err) {
     if (res.headersSent) { try { res.end(); } catch (e) { /* ignore */ } return; }
@@ -216,4 +225,15 @@ module.exports = async function handler(req, res) {
     }
     return sendError(res, status, err && err.message ? err.message : 'Request failed.');
   }
-};
+}
+
+/** Build a Vercel function handler bound to one route. */
+function forRoute(route) {
+  return function routeHandler(req, res) {
+    return handle(req, res, route);
+  };
+}
+
+module.exports = handle;
+module.exports.handle = handle;
+module.exports.forRoute = forRoute;

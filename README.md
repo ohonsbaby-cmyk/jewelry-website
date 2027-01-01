@@ -95,7 +95,7 @@ Browser ──► Vercel static hosting  ──►  HTML pages + assets/css + as
                 └── /api/admin/* (private)       login, product/settings/order changes
                           │
                           ▼
-            api/[...path].js  (one Vercel serverless function, Node.js, no dependencies)
+  api/*.js + api/admin/*.js  (small Vercel Node.js functions sharing api/_lib/router.js)
                           │
                           ├── reads/writes data/store.json and data/orders.enc through the
                           │   GitHub Git Data API (atomic commits, automatic retry on conflicts)
@@ -139,8 +139,10 @@ Generate new random secrets with `node -e "console.log(require('crypto').randomB
 ├── robots.txt, sitemap.xml         # SEO basics
 ├── vercel.json                     # Cache + security headers, /admin rewrites, function settings
 ├── api/
-│   ├── [...path].js                # Single API entry point (public + admin routes)
-│   └── _lib/
+│   ├── health.js, store.js, orders.js     # Public endpoints (one tiny Vercel function each)
+│   ├── admin/                             # session, login, logout, data, products, settings, orders
+│   └── _lib/                              # Shared code (not exposed as endpoints)
+│       ├── router.js               # Route matching + request handling for every endpoint
 │       ├── http.js                 # JSON responses, body limits, same-origin checks
 │       ├── auth.js                 # scrypt, signed sessions, cookies, login throttle
 │       ├── storage.js              # GitHub Git Data API or local-disk storage
