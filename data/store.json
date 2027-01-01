@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:15:38.167Z",
+  "updatedAt": "2027-01-01T11:15:47.272Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -163,38 +163,6 @@
         }
       ],
       "image": "assets/img/products/p11.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
-    },
-    {
-      "id": "p13",
-      "name": "Product Name Placeholder 13",
-      "category": "necklaces",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "bestseller"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Layered gold-tone necklaces draped over a pale teacup — placeholder product photography",
-      "keywords": [
-        "necklace",
-        "necklaces",
-        "gold",
-        "layered",
-        "pendant",
-        "chain"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p13.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p13.webp",
       "imageSm": "",
       "createdAt": "2026-12-31T00:00:00.000Z",
       "updatedAt": "2026-12-31T00:00:00.000Z"
