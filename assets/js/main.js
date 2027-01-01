@@ -7,6 +7,8 @@
   'use strict';
 
   var DATA = window.AMRITE || {};
+  var BUNDLED_PRODUCTS = (DATA.PRODUCTS || []).slice();
+  var BUNDLED_CATEGORIES = (DATA.CATEGORIES || []).slice();
   var PRODUCTS = [];
   var CATEGORIES = [];
   var PAGES = [];
@@ -261,6 +263,26 @@
     (SIGNATURE_IDS || []).forEach(function (id) { addProduct(byId(id)); });
     PRODUCTS.forEach(function (p) { if ((p.tags || []).indexOf('bestseller') !== -1) addProduct(p); });
     PRODUCTS.forEach(addProduct);
+    // If the live catalogue has fewer pieces than the hero needs, keep the
+    // showcase moving with the boutique's bundled product photography.
+    if (out.length < HERO_SLIDE_LIMIT) {
+      BUNDLED_PRODUCTS.forEach(function (p) {
+        if (!p || !p.image || seen[p.id] || out.length >= HERO_SLIDE_LIMIT) return;
+        for (var k = 0; k < out.length; k++) { if (out[k].image === p.image) return; }
+        seen[p.id] = true;
+        var label = catName(p.category);
+        if (!label || label === p.category) {
+          for (var c = 0; c < BUNDLED_CATEGORIES.length; c++) {
+            if (BUNDLED_CATEGORIES[c].slug === p.category) { label = BUNDLED_CATEGORIES[c].name; break; }
+          }
+        }
+        if (!label) label = 'Collection';
+        out.push({
+          image: p.image, imageSm: p.imageSm || '', alt: p.alt || (label + ' collection photograph'),
+          href: 'shop.html?category=' + encodeURIComponent(p.category), label: label, name: label + ' collection', showcase: true
+        });
+      });
+    }
     if (!out.length && hero.image) {
       out.push({ image: hero.image, imageSm: hero.imageSm || '', alt: hero.alt || 'Amrite Collections', href: hero.cta1Href || 'shop.html', label: 'Amrite Collections', name: 'Amrite Collections' });
     }

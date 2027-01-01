@@ -5,7 +5,7 @@ from site_data import (
     INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL, TELEGRAM_URL,
 )
 
-V = "20270101a"
+V = "20270101b"
 
 
 def attr(value):
