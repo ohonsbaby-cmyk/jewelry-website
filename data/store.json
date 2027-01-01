@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:14:43.047Z",
+  "updatedAt": "2027-01-01T11:14:51.983Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -167,38 +167,6 @@
         }
       ],
       "image": "assets/img/products/p04.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
-    },
-    {
-      "id": "p05",
-      "name": "Product Name Placeholder 05",
-      "category": "bracelets",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "sale"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Ornate gold-tone bracelet with dark stones on a reflective white surface — placeholder product photography",
-      "keywords": [
-        "bracelet",
-        "bracelets",
-        "gold",
-        "chain",
-        "stones",
-        "wrist"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p05.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p05.webp",
       "imageSm": "",
       "createdAt": "2026-12-31T00:00:00.000Z",
       "updatedAt": "2026-12-31T00:00:00.000Z"
