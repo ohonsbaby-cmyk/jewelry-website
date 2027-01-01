@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:14:57.802Z",
+  "updatedAt": "2027-01-01T11:15:05.878Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -30,7 +30,6 @@
       "imageSm": ""
     },
     "featured": [
-      "p07",
       "p08"
     ]
   },
@@ -166,38 +165,6 @@
         }
       ],
       "image": "assets/img/products/p04.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
-    },
-    {
-      "id": "p07",
-      "name": "Product Name Placeholder 07",
-      "category": "wristwatches",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "bestseller"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Rose-gold-tone wristwatch worn on a wrist — placeholder product photography",
-      "keywords": [
-        "watch",
-        "watches",
-        "wristwatch",
-        "wristwatches",
-        "rose gold",
-        "timepiece"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p07.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p07.webp",
       "imageSm": "",
       "createdAt": "2026-12-31T00:00:00.000Z",
       "updatedAt": "2026-12-31T00:00:00.000Z"
