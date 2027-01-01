@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:15:05.878Z",
+  "updatedAt": "2027-01-01T11:15:11.227Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -135,39 +135,6 @@
         "necklaces"
       ],
       "updatedAt": "2027-01-01T11:09:58.021Z"
-    },
-    {
-      "id": "p04",
-      "name": "Product Name Placeholder 04",
-      "category": "earrings",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "bestseller"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Pair of crystal-set gold-tone hoops on a pale satin background — placeholder product photography",
-      "keywords": [
-        "earrings",
-        "earring",
-        "hoops",
-        "hoop",
-        "gold",
-        "crystal",
-        "studs"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p04.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p04.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
     },
     {
       "id": "p08",
