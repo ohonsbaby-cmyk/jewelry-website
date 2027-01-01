@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T10:37:06.551Z",
+  "updatedAt": "2027-01-01T10:42:35.156Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -111,38 +111,6 @@
     }
   ],
   "products": [
-    {
-      "id": "p17",
-      "createdAt": "2027-01-01T10:37:06.551Z",
-      "name": "Live UI Check Necklace (temporary)",
-      "category": "necklaces",
-      "price": 75000,
-      "oldPrice": 0,
-      "stock": 3,
-      "status": "available",
-      "tags": [
-        "new"
-      ],
-      "description": "Temporary live UI check - safe to delete.",
-      "alt": "Temporary live UI check",
-      "media": [
-        {
-          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuz14n-d0423f5184-lg.webp",
-          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuz14n-d0423f5184-sm.webp"
-        }
-      ],
-      "image": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuz14n-d0423f5184-lg.webp",
-      "imageSm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuz14n-d0423f5184-sm.webp",
-      "keywords": [
-        "live",
-        "ui",
-        "check",
-        "necklace",
-        "(temporary)",
-        "necklaces"
-      ],
-      "updatedAt": "2027-01-01T10:37:06.551Z"
-    },
     {
       "id": "p01",
       "name": "Product Name Placeholder 01",
