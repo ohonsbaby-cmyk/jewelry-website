@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:11:26.461Z",
+  "updatedAt": "2027-01-01T11:11:33.187Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -138,38 +138,6 @@
         "necklaces"
       ],
       "updatedAt": "2027-01-01T11:09:58.021Z"
-    },
-    {
-      "id": "p02",
-      "name": "Product Name Placeholder 02",
-      "category": "necklaces",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "new"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Delicate gold-tone chain displayed on a white jewellery stand — placeholder product photography",
-      "keywords": [
-        "necklace",
-        "necklaces",
-        "gold",
-        "chain",
-        "delicate",
-        "minimal"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p02.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p02.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
     },
     {
       "id": "p03",
