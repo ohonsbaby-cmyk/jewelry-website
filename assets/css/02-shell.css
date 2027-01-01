@@ -55,9 +55,12 @@
 }
 .brand__emblem {
   width: 58px; height: 58px;
-  border-radius: 50%;
+  border-radius: 13px;
   flex: none;
-  filter: drop-shadow(0 4px 10px rgba(38, 3, 41, 0.18));
+  object-fit: cover;
+  background: var(--ivory-mist);
+  border: 1px solid rgba(212, 165, 54, 0.45);
+  box-shadow: 0 8px 20px -12px rgba(38, 3, 41, 0.45);
 }
 .brand__text { display: flex; flex-direction: column; line-height: 1; }
 .brand__name {

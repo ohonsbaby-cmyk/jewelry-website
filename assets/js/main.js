@@ -18,6 +18,10 @@
   var CART_KEY = 'amrite_cart_v2';
   var WISH_KEY = 'amrite_wishlist_v2';
   var DEFAULT_ANNOUNCEMENT = 'Royal classic jewellery & accessories';
+  var DEFAULT_HERO_IMAGE = 'assets/img/hero-model.webp';
+  var HERO_SLIDE_LIMIT = 8;
+  var HERO_INTERVAL = 4800;
+  var heroState = { slides: [], index: 0, timer: null, paused: false, bound: false };
 
   /* ---------------------------------------------------------------------
      Small helpers
@@ -234,6 +238,131 @@
     }
   }
 
+  function heroPrefersReducedMotion() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  function heroRoot() { return $('[data-hero-carousel]'); }
+  function heroSlideData() {
+    var hero = (SETTINGS && SETTINGS.hero) || {};
+    var out = [];
+    // A custom banner photo uploaded in the dashboard appears as the opening slide.
+    if (hero.image && hero.image !== DEFAULT_HERO_IMAGE) {
+      out.push({ image: hero.image, imageSm: hero.imageSm || '', alt: hero.alt || 'Amrite Collections', href: hero.cta1Href || 'shop.html', label: 'Amrite Collections', name: 'Amrite Collections' });
+    }
+    var seen = {};
+    function addProduct(p) {
+      if (!p || !p.image || seen[p.id] || out.length >= HERO_SLIDE_LIMIT) return;
+      seen[p.id] = true;
+      out.push({
+        image: p.image, imageSm: p.imageSm || '', alt: p.alt || (p.name + ' photograph'),
+        href: 'product.html?id=' + encodeURIComponent(p.id), label: catName(p.category), name: p.name, productId: p.id
+      });
+    }
+    (SIGNATURE_IDS || []).forEach(function (id) { addProduct(byId(id)); });
+    PRODUCTS.forEach(function (p) { if ((p.tags || []).indexOf('bestseller') !== -1) addProduct(p); });
+    PRODUCTS.forEach(addProduct);
+    if (!out.length && hero.image) {
+      out.push({ image: hero.image, imageSm: hero.imageSm || '', alt: hero.alt || 'Amrite Collections', href: hero.cta1Href || 'shop.html', label: 'Amrite Collections', name: 'Amrite Collections' });
+    }
+    return out;
+  }
+  function heroSlidesMarkup(slides) {
+    return slides.map(function (s, i) {
+      var active = i === 0;
+      return '<a class="hero__slide' + (active ? ' is-active' : '') + '" href="' + esc(s.href) + '" data-hero-slide' + (active ? '' : ' aria-hidden="true" tabindex="-1"') + ' aria-label="View ' + esc(s.name) + '">' +
+        '<img class="hero__img"' + (active ? ' id="hero-img" fetchpriority="high"' : ' loading="lazy" decoding="async"') + ' src="' + esc(s.image) + '"' + srcsetAttr(s.imageSm, s.image, '(max-width: 760px) 100vw, 50vw') + ' alt="' + esc(s.alt) + '" width="900" height="1125">' +
+        '<span class="hero__cat">' + esc(s.label) + '</span>' +
+      '</a>';
+    }).join('');
+  }
+  function heroDotsMarkup(slides) {
+    if (slides.length < 2) return '';
+    return slides.map(function (s, i) {
+      return '<button class="hero__dot' + (i === 0 ? ' is-active' : '') + '" type="button" data-hero-dot="' + i + '" aria-label="Show ' + esc(s.label) + ' photo ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : '') + '></button>';
+    }).join('');
+  }
+  function clearHeroTimer() {
+    if (heroState.timer) { clearInterval(heroState.timer); heroState.timer = null; }
+  }
+  function startHeroTimer() {
+    clearHeroTimer();
+    if (heroState.paused || heroState.slides.length < 2 || heroPrefersReducedMotion() || document.hidden) return;
+    heroState.timer = setInterval(function () { showHeroSlide(heroState.index + 1); }, HERO_INTERVAL);
+  }
+  function showHeroSlide(n) {
+    var slides = heroState.slides;
+    if (!slides.length) return;
+    var root = heroRoot();
+    if (!root) return;
+    var i = ((n % slides.length) + slides.length) % slides.length;
+    heroState.index = i;
+    $$('[data-hero-slide]', root).forEach(function (el, idx) {
+      var active = idx === i;
+      el.classList.toggle('is-active', active);
+      if (active) { el.removeAttribute('aria-hidden'); el.removeAttribute('tabindex'); }
+      else { el.setAttribute('aria-hidden', 'true'); el.setAttribute('tabindex', '-1'); }
+    });
+    $$('[data-hero-dot]', root).forEach(function (dot, idx) {
+      var active = idx === i;
+      dot.classList.toggle('is-active', active);
+      if (active) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
+    });
+  }
+  function renderHeroCarousel() {
+    var root = heroRoot();
+    if (!root) return;
+    var slidesEl = $('[data-hero-slides]', root);
+    if (!slidesEl) return;
+    var slides = heroSlideData();
+    clearHeroTimer();
+    heroState.slides = slides;
+    heroState.index = 0;
+    slidesEl.innerHTML = heroSlidesMarkup(slides);
+    var dotsEl = $('[data-hero-dots]', root);
+    if (dotsEl) {
+      dotsEl.innerHTML = heroDotsMarkup(slides);
+      dotsEl.hidden = slides.length < 2;
+    }
+    if (slides.length) root.setAttribute('aria-label', slides.length > 1 ? 'Featured product photos, auto-playing' : 'Featured product photo');
+    startHeroTimer();
+  }
+  function initHeroCarousel() {
+    var root = heroRoot();
+    if (!root || heroState.bound) return;
+    heroState.bound = true;
+    function pause() { heroState.paused = true; clearHeroTimer(); }
+    function resume() { heroState.paused = false; startHeroTimer(); }
+    root.addEventListener('mouseenter', pause);
+    root.addEventListener('mouseleave', resume);
+    root.addEventListener('focusin', pause);
+    root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) resume(); });
+    root.addEventListener('click', function (e) {
+      var dot = e.target && e.target.closest ? e.target.closest('[data-hero-dot]') : null;
+      if (!dot) return;
+      var idx = parseInt(dot.getAttribute('data-hero-dot'), 10);
+      if (!isNumeric(idx)) return;
+      showHeroSlide(idx);
+      startHeroTimer();
+    });
+    root.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      showHeroSlide(heroState.index + (e.key === 'ArrowRight' ? 1 : -1));
+      startHeroTimer();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) clearHeroTimer(); else startHeroTimer();
+    });
+    if (window.matchMedia) {
+      try {
+        var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var onChange = function () { if (heroPrefersReducedMotion()) clearHeroTimer(); else startHeroTimer(); };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+      } catch (e) { /* ignore */ }
+    }
+  }
+
   function applySettings() {
     var s = SETTINGS || {};
     var ann = $('#announce');
@@ -249,9 +378,7 @@
     setTextAll('[data-hero-lead]', hero.lead);
     setLinkAll('[data-hero-cta1]', hero.cta1Label, hero.cta1Href);
     setLinkAll('[data-hero-cta2]', hero.cta2Label, hero.cta2Href);
-    setImgSrc('#hero-img', hero.image, hero.imageSm, '(max-width: 760px) 100vw, 50vw');
-    var heroImg = $('#hero-img');
-    if (heroImg && hero.alt) heroImg.setAttribute('alt', hero.alt);
+    renderHeroCarousel();
 
     var promo = s.promo || {};
     setTextAll('[data-promo-eyebrow]', promo.eyebrow);
@@ -1173,6 +1300,7 @@
     initGlobalActions();
     initReveal();
     initWaForms();
+    initHeroCarousel();
     updateCounts();
     syncWishButtons();
 

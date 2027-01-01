@@ -1396,9 +1396,25 @@
     const obj = section === 'hero' ? (settings().hero || {}) : (settings().promo || {});
     return assetUrl(obj.image || '');
   }
+  function heroCarouselPreviewSrc() {
+    const up = state.homeUploads.hero;
+    if (up) {
+      const upSrc = typeof up === 'string' ? up : up.lg;
+      if (upSrc && upSrc !== DEFAULTS.heroImage) return assetUrl(upSrc);
+    }
+    const stored = (settings().hero || {}).image || '';
+    if (stored && stored !== DEFAULTS.heroImage) return assetUrl(stored);
+    const featured = (state.store && state.store.settings && Array.isArray(state.store.settings.featured)) ? state.store.settings.featured : [];
+    const order = featured.concat(products().map((p) => p.id));
+    for (let i = 0; i < order.length; i++) {
+      const p = productById(order[i]);
+      if (p && (p.image || p.imageSm)) return assetUrl(p.image || p.imageSm);
+    }
+    return assetUrl(stored || DEFAULTS.heroImage);
+  }
   function heroPreviewHTML() {
     const h = state.home.hero || {};
-    const src = homeImageSrc('hero');
+    const src = heroCarouselPreviewSrc();
     return '<div class="preview-frame preview-frame--hero">' +
       '<div class="preview-hero__copy">' +
         '<span class="preview-hero__eyebrow">' + esc(h.eyebrow || '') + '</span>' +
@@ -1433,11 +1449,14 @@
   }
   function homePhotoHTML(section) {
     const up = state.homeUploads[section];
-    const src = homeImageSrc(section);
+    const src = section === 'hero' ? heroCarouselPreviewSrc() : homeImageSrc(section);
     const def = DEFAULTS[section + 'Image'];
-    const title = section === 'hero' ? 'Banner portrait' : 'Campaign photo';
+    const title = section === 'hero' ? 'Opening photo (optional)' : 'Campaign photo';
     const busy = state.imageBusy === 'home:' + section;
-    const isDefault = !up && src === def;
+    const storedHero = section === 'hero' ? ((settings().hero || {}).image || '') : '';
+    const upSrc = up ? (typeof up === 'string' ? up : up.lg) : '';
+    const heroCustom = section === 'hero' && (up ? upSrc !== DEFAULTS.heroImage : !!(storedHero && storedHero !== DEFAULTS.heroImage));
+    const isDefault = section === 'hero' ? !heroCustom : (!up && src === def);
     const err = state.homeErrors['upload:' + section];
     return '<div class="field">' +
       '<span class="field-label">' + title + '</span>' +
@@ -1449,6 +1468,7 @@
             '<span class="upload-zone__icon">' + (busy ? '<span class="spinner"></span>' : icon('upload')) + '</span>' +
             '<span class="upload-zone__text"><strong>' + (busy ? 'Optimising photo…' : 'Replace photo') + '</strong><small>From your phone or computer — optimised for mobile &amp; desktop automatically.</small></span>' +
           '</label>' +
+          (section === 'hero' ? '<p class="hint" style="margin-top:8px">Your hero automatically plays photos of your featured pieces. A photo added here appears first as an opening slide; choose "Use original artwork" to show product photos only.</p>' : '') +
           (up ? '<p class="preview-note" style="color:var(--gold-pale)">New photo ready — save this section to publish it.</p>' : '') +
           (!isDefault ? '<div style="margin-top:8px"><button type="button" class="btn btn--ghost btn--sm" data-action="home-photo-reset" data-section="' + section + '">' + icon('refresh') + 'Use original artwork</button></div>' : '') +
         '</div>' +
@@ -1468,7 +1488,7 @@
   function heroFieldsHTML() {
     const h = state.home.hero || {};
     return '<div class="form-grid">' +
-      homeInput('hero', 'eyebrow', h.eyebrow, { full: true, max: 120, label: 'Small line above the title', placeholder: 'Royal Classic Luxury · Lagos, Nigeria' }) +
+      homeInput('hero', 'eyebrow', h.eyebrow, { full: true, max: 120, label: 'Small line above the title', placeholder: 'Royal Classic Luxury · Ibadan, Nigeria' }) +
       homeInput('hero', 'title1', h.title1, { max: 80, label: 'Headline · first line' }) +
       homeInput('hero', 'title2', h.title2, { max: 80, label: 'Headline · italic accent' }) +
       '<div class="field field--full"><label for="hero-lead">Short introduction</label><textarea id="hero-lead" data-home="hero.lead" rows="3" maxlength="500" required>' + esc(h.lead || '') + '</textarea></div>' +
@@ -1577,7 +1597,7 @@
         '<div class="panel__body"><form data-home-form="announcement" novalidate>' +
           '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">' +
             '<div class="field" style="flex:1 1 320px"><label for="announcement-input">Announcement message</label>' +
-              '<input id="announcement-input" type="text" maxlength="160" value="' + esc(state.home.announcement) + '" data-home="announcement" placeholder="e.g. Free delivery in Lagos on orders above ₦150,000" autocomplete="off" required>' +
+              '<input id="announcement-input" type="text" maxlength="160" value="' + esc(state.home.announcement) + '" data-home="announcement" placeholder="e.g. Free delivery in Ibadan on orders above ₦150,000" autocomplete="off" required>' +
               '<span class="hint" id="announcement-count">' + annLen + ' / 160 characters</span></div>' +
             '<button type="submit" class="btn btn--gold" data-home-save="announcement">' + icon('save') + '<span>' + esc(HOME_SAVE_LABEL.announcement) + '</span></button>' +
           '</div>' +
@@ -1590,7 +1610,7 @@
       '</div>' +
 
       '<div class="panel" style="margin-bottom:18px">' +
-        panelHead('Homepage banner', 'Hero <em>banner</em>', 'The first words and portrait visitors see. Edit the wording, buttons and photo without touching the rest of the page.') +
+        panelHead('Homepage banner', 'Hero <em>banner</em>', 'The first words and rotating product gallery visitors see. The hero automatically plays photos of your featured pieces — edit the wording and buttons, or add an optional opening photo without touching the rest of the page.') +
         '<div class="panel__body"><form data-home-form="hero" novalidate><div class="editor-grid">' +
           '<div class="editor-fields">' + heroFieldsHTML() + homePhotoHTML('hero') + homeActionsHTML('hero') + '</div>' +
           '<div class="editor-preview"><span class="preview-label">' + icon('eye') + 'Live preview</span><div id="hero-preview">' + heroPreviewHTML() + '</div>' +

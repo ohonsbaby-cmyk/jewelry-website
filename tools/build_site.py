@@ -8,8 +8,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from site_data import (  # noqa: E402
     WHATSAPP_NUMBER, WHATSAPP_URL, SITE_URL, PRICE, SOCIAL_LINKS, CATEGORIES, PRODUCTS,
-    SIGNATURE_IDS, SEARCH_PAGES, BENEFITS, product_by_id, category_by_slug,
-    products_with_tag, products_in_category,
+    SIGNATURE_IDS, SEARCH_PAGES, BENEFITS, EMAIL, LOCATION, MAPS_URL,
+    INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL, TELEGRAM_URL,
+    product_by_id, category_by_slug, products_with_tag, products_in_category,
 )
 from site_shell import V, icon, wa_icon, page  # noqa: E402
 
@@ -182,12 +183,17 @@ def contact_band():
         "</div>"
         '<div class="info-card reveal" style="--d:120ms">'
         '<h3 class="info-card__title">We\u2019d Love to Hear From You</h3>'
-        '<p class="info-card__sub">Amrite Collections is based in Lagos, Nigeria — serving clients with personal care and attention.</p>'
+        '<p class="info-card__sub">Amrite Collections is based in Ibadan, Nigeria — serving clients with personal care and attention.</p>'
         '<ul class="info-list">'
         '<li class="info-list__item"><span class="info-list__icon">' + icon("whatsapp") + '</span><div><span class="info-list__label">WhatsApp</span><span class="info-list__value"><a href="%s" target="_blank" rel="noopener noreferrer">+234 816 888 4379</a><small>Tap to message us directly</small></span></div></li>' % WHATSAPP_URL
-        + '<li class="info-list__item"><span class="info-list__icon">' + icon("pin") + '</span><div><span class="info-list__label">Location</span><span class="info-list__value">Lagos, Nigeria<small>Delivery arranged personally via WhatsApp</small></span></div></li>'
-        + '<li class="info-list__item"><span class="info-list__icon">' + icon("mail") + '</span><div><span class="info-list__label">Email</span><span class="info-list__value">Coming soon<small>In the meantime, reach us on WhatsApp</small></span></div></li>'
-        + '<li class="info-list__item"><span class="info-list__icon">' + icon("instagram") + '</span><div><span class="info-list__label">Social</span><span class="info-list__value">Instagram &amp; Facebook<small>Official profiles launching soon</small></span></div></li>'
+        + '<li class="info-list__item"><span class="info-list__icon">' + icon("pin") + '</span><div><span class="info-list__label">Location</span><span class="info-list__value"><a href="' + esc(MAPS_URL) + '" target="_blank" rel="noopener noreferrer">' + esc(LOCATION) + '</a><small>Open in Google Maps \u00b7 delivery arranged personally via WhatsApp</small></span></div></li>'
+        + '<li class="info-list__item"><span class="info-list__icon">' + icon("mail") + '</span><div><span class="info-list__label">Email</span><span class="info-list__value"><a href="mailto:' + esc(EMAIL) + '">' + esc(EMAIL) + '</a><small>We reply as soon as we can</small></span></div></li>'
+        + '<li class="info-list__item"><span class="info-list__icon">' + icon("instagram") + '</span><div><span class="info-list__label">Social</span><div class="social-inline">'
+        + '<a href="' + esc(INSTAGRAM_URL) + '" target="_blank" rel="noopener noreferrer">Instagram</a>'
+        + '<a href="' + esc(FACEBOOK_URL) + '" target="_blank" rel="noopener noreferrer">Facebook</a>'
+        + '<a href="' + esc(TIKTOK_URL) + '" target="_blank" rel="noopener noreferrer">TikTok</a>'
+        + '<a href="' + esc(TELEGRAM_URL) + '" target="_blank" rel="noopener noreferrer">Telegram</a>'
+        + '</div><small>Follow us for new pieces and styling inspiration</small></div></li>'
         + "</ul>"
         '<div class="info-card__foot"><a class="text-link" href="contact.html">VISIT OUR CONTACT PAGE ' + icon("arrow-right") + "</a></div>"
         "</div></div></div></section>"
@@ -197,27 +203,76 @@ def contact_band():
 # ---------------------------------------------------------------------------
 # Home page
 # ---------------------------------------------------------------------------
+HERO_SLIDE_LIMIT = 8
+
+
+def hero_slide_products():
+    """Featured pieces first, then best sellers, then the rest of the catalogue."""
+    picks, seen = [], set()
+
+    def add(p):
+        if p and p["id"] not in seen and p.get("image") and len(picks) < HERO_SLIDE_LIMIT:
+            seen.add(p["id"])
+            picks.append(p)
+
+    for pid in SIGNATURE_IDS:
+        add(product_by_id(pid))
+    for p in products_with_tag("bestseller"):
+        add(p)
+    for p in PRODUCTS:
+        add(p)
+    return picks
+
+
+def hero_slides_markup():
+    slides = hero_slide_products()
+    out = []
+    for i, p in enumerate(slides):
+        active = " is-active" if i == 0 else ""
+        hidden = "" if i == 0 else ' aria-hidden="true" tabindex="-1"'
+        img_attrs = (' id="hero-img" fetchpriority="high"' if i == 0
+                     else ' loading="lazy" decoding="async"')
+        cat = category_by_slug(p["category"])["name"]
+        out.append(
+            '<a class="hero__slide%s" href="product.html?id=%s" data-hero-slide%s aria-label="View %s">'
+            '<img class="hero__img"%s src="%s" alt="%s" width="900" height="1125">'
+            '<span class="hero__cat">%s</span>'
+            '</a>' % (active, esc(p["id"]), hidden, esc(p["name"]), img_attrs,
+                      esc(p["image"]), esc(p["alt"]), esc(cat))
+        )
+    dots = "".join(
+        '<button class="hero__dot%s" type="button" data-hero-dot="%d" aria-label="Show %s"%s></button>'
+        % (" is-active" if i == 0 else "", i,
+           esc(category_by_slug(p["category"])["name"] + " photo " + str(i + 1)),
+           ' aria-current="true"' if i == 0 else "")
+        for i, p in enumerate(slides)
+    )
+    return "".join(out), dots
+
+
 def home_content():
     cats = "".join(cat_card(c) for c in CATEGORIES)
     sig = product_grid([product_by_id(i) for i in SIGNATURE_IDS], reveal=True, grid_id="signature-grid")
+    slides_html, dots_html = hero_slides_markup()
 
     hero = (
         '<section class="hero" aria-label="Amrite Collections introduction">'
         '<div class="hero__bg" aria-hidden="true"></div>'
         '<div class="container hero__inner">'
         '<div class="hero__copy">'
-        '<span class="eyebrow" data-hero-eyebrow>Royal Classic Luxury \u00b7 Lagos, Nigeria</span>'
+        '<span class="eyebrow" data-hero-eyebrow>Royal Classic Luxury \u00b7 Ibadan, Nigeria</span>'
         '<h1 class="hero__title"><span data-hero-title1>Timeless Elegance.</span><em data-hero-title2>Beautifully Yours.</em></h1>'
         '<p class="hero__lead" data-hero-lead>Discover exquisite jewellery and beautiful accessories that celebrate your style, confidence and individuality \u2014 thoughtfully selected to bring a little luxury to every day.</p>'
         '<div class="hero__actions">'
         '<a class="btn btn--primary btn--lg" href="collections.html" data-hero-cta1>EXPLORE COLLECTION</a>'
         '<a class="btn btn--gold btn--lg" href="shop.html" data-hero-cta2>SHOP NOW</a>'
         "</div>"
-        '<ul class="hero__meta"><li>Curated Jewellery &amp; Accessories</li><li>Personal WhatsApp Ordering</li><li>Lagos, Nigeria</li></ul>'
+        '<ul class="hero__meta"><li>Curated Jewellery &amp; Accessories</li><li>Personal WhatsApp Ordering</li><li>Ibadan, Nigeria</li></ul>'
         "</div>"
         '<div class="hero__visual">'
-        '<div class="hero__frame">'
-        '<img class="hero__img" id="hero-img" src="assets/img/hero-model.webp" alt="Portrait of a woman wearing layered necklaces, earrings and a bracelet against a soft purple backdrop — editorial hero image" width="1600" height="2000" fetchpriority="high">'
+        '<div class="hero__frame hero-carousel" data-hero-carousel role="region" aria-roledescription="carousel" aria-label="Featured product photos">'
+        '<div class="hero__slides" data-hero-slides>' + slides_html + "</div>"
+        '<div class="hero__dots" data-hero-dots role="group" aria-label="Choose a featured product photo">' + dots_html + "</div>"
         "</div>"
         '<div class="hero__tag">' + icon("diamond") + '<span><span class="hero__tag-title">Elegance Within Your Reach.</span><span class="hero__tag-sub">Amrite Collections</span></span></div>'
         "</div></div></section>"
@@ -228,7 +283,7 @@ def home_content():
         "<li class=\"value-strip__item\">" + icon("diamond") + "Curated Jewellery &amp; Accessories</li>"
         "<li class=\"value-strip__item\">" + icon("crown") + "Elegance Within Your Reach</li>"
         "<li class=\"value-strip__item\">" + icon("chat") + "Personal WhatsApp Ordering</li>"
-        "<li class=\"value-strip__item\">" + icon("pin") + "Based in Lagos, Nigeria</li>"
+        "<li class=\"value-strip__item\">" + icon("pin") + "Based in Ibadan, Nigeria</li>"
         "</ul></div></section>"
     )
 
@@ -259,7 +314,7 @@ def home_content():
         '<div class="story__visual reveal"><div class="story__frame">'
         '<img class="story__img" src="assets/img/editorial/story-model.webp" alt="Smiling woman wearing a layered gold necklace and gold hoop earrings — Amrite Collections brand story imagery" width="1000" height="1250" loading="lazy">'
         "</div>"
-        '<span class="story__seal" aria-hidden="true"><img src="assets/brand/amrite-logo-round.png" alt="" width="92" height="92" loading="lazy"></span>'
+        '<span class="story__seal" aria-hidden="true"><img src="assets/brand/amrite-logo.webp" alt="" width="92" height="92" loading="lazy"></span>'
         "</div>"
         '<div class="story__copy reveal" style="--d:120ms">'
         '<span class="eyebrow">Our Story</span>'
@@ -295,8 +350,8 @@ def home_content():
         "Close-up of a woman wearing ornate gold drop earrings — editorial portrait",
     ]
     igs = "".join(
-        '<figure class="ig-item"><img class="ig-item__img" src="assets/img/instagram/ig%d.webp" alt="%s — Amrite Collections mood imagery" width="800" height="800" loading="lazy">%s</figure>'
-        % (i + 1, esc(ig_alts[i]), icon("instagram", "icon ig-item__icon"))
+        '<a class="ig-item" href="%s" target="_blank" rel="noopener noreferrer" aria-label="View Amrite Collections on Instagram"><img class="ig-item__img" src="assets/img/instagram/ig%d.webp" alt="%s — Amrite Collections mood imagery" width="800" height="800" loading="lazy">%s</a>'
+        % (esc(INSTAGRAM_URL), i + 1, esc(ig_alts[i]), icon("instagram", "icon ig-item__icon"))
         for i in range(6)
     )
     instagram = (
@@ -306,8 +361,11 @@ def home_content():
                        "A little inspiration for your everyday elegance \u2014 styling ideas, new pieces and moments of sparkle.")
         + '<div class="ig-grid reveal">' + igs + "</div>"
         + '<div class="ig-foot">'
-        + '<a class="btn btn--outline" href="' + wa("Hello Amrite Collections, I\u2019d love to see your latest pieces and updates.") + '" target="_blank" rel="noopener noreferrer">FOLLOW OUR JOURNEY ON WHATSAPP</a>'
-        + '<p class="ig-foot__note">Official Instagram profile launching soon \u2014 follow along on WhatsApp in the meantime.</p>'
+        + '<a class="btn btn--outline" href="' + esc(INSTAGRAM_URL) + '" target="_blank" rel="noopener noreferrer">' + icon("instagram") + 'FOLLOW ON INSTAGRAM</a>'
+        + '<p class="ig-foot__note">Follow <a href="' + esc(INSTAGRAM_URL) + '" target="_blank" rel="noopener noreferrer">@amrite_glam</a> on Instagram \u2014 and find us on '
+        + '<a href="' + esc(FACEBOOK_URL) + '" target="_blank" rel="noopener noreferrer">Facebook</a>, '
+        + '<a href="' + esc(TIKTOK_URL) + '" target="_blank" rel="noopener noreferrer">TikTok</a> and '
+        + '<a href="' + esc(TELEGRAM_URL) + '" target="_blank" rel="noopener noreferrer">Telegram</a>.</p>'
         + "</div></div></section>"
     )
 
@@ -473,10 +531,20 @@ def contact_content():
         "</div>"
         '<div class="info-card reveal" style="--d:100ms"><h3 class="info-card__title">Contact Details</h3><ul class="info-list">'
         '<li class="info-list__item"><span class="info-list__icon">' + icon("whatsapp") + "</span><div><span class=\"info-list__label\">WhatsApp</span><span class=\"info-list__value\"><a href=\"" + WHATSAPP_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">+234 816 888 4379</a><small>Tap to message us directly</small></span></div></li>"
-        '<li class="info-list__item"><span class="info-list__icon">' + icon("pin") + '</span><div><span class="info-list__label">Location</span><span class="info-list__value">Lagos, Nigeria<small>Delivery arranged personally via WhatsApp</small></span></div></li>'
-        '<li class="info-list__item"><span class="info-list__icon">' + icon("mail") + '</span><div><span class="info-list__label">Email</span><span class="info-list__value">Coming soon<small>In the meantime, reach us on WhatsApp</small></span></div></li>'
-        '<li class="info-list__item"><span class="info-list__icon">' + icon("instagram") + '</span><div><span class="info-list__label">Social</span><span class="info-list__value">Instagram &amp; Facebook<small>Official profiles launching soon</small></span></div></li>'
-        "</ul></div></div>"
+        '<li class="info-list__item"><span class="info-list__icon">' + icon("pin") + '</span><div><span class="info-list__label">Location</span><span class="info-list__value"><a href="' + esc(MAPS_URL) + '" target="_blank" rel="noopener noreferrer">' + esc(LOCATION) + '</a><small>Open in Google Maps \u00b7 delivery arranged personally via WhatsApp</small></span></div></li>'
+        '<li class="info-list__item"><span class="info-list__icon">' + icon("mail") + '</span><div><span class="info-list__label">Email</span><span class="info-list__value"><a href="mailto:' + esc(EMAIL) + '">' + esc(EMAIL) + '</a><small>We reply as soon as we can</small></span></div></li>'
+        "</ul>"
+        '<div class="info-card__foot"><a class="text-link" href="' + esc(MAPS_URL) + '" target="_blank" rel="noopener noreferrer">OPEN IN GOOGLE MAPS ' + icon("arrow-up-right") + "</a></div>"
+        "</div>"
+        '<div class="info-card reveal" style="--d:160ms"><h3 class="info-card__title">Follow Amrite Collections</h3>'
+        '<p class="info-card__sub">New pieces, styling ideas and behind-the-scenes moments \u2014 join us on your favourite platform.</p>'
+        '<div class="social-grid">'
+        '<a class="social-link" href="' + esc(INSTAGRAM_URL) + '" target="_blank" rel="noopener noreferrer">' + icon("instagram") + '<span><strong>Instagram</strong><small>@amrite_glam</small></span></a>'
+        '<a class="social-link" href="' + esc(FACEBOOK_URL) + '" target="_blank" rel="noopener noreferrer">' + icon("facebook") + '<span><strong>Facebook</strong><small>Amrite Collections</small></span></a>'
+        '<a class="social-link" href="' + esc(TIKTOK_URL) + '" target="_blank" rel="noopener noreferrer">' + icon("tiktok") + '<span><strong>TikTok</strong><small>@ajustlawyer</small></span></a>'
+        '<a class="social-link" href="' + esc(TELEGRAM_URL) + '" target="_blank" rel="noopener noreferrer">' + icon("telegram") + '<span><strong>Telegram</strong><small>t.me/Amrjewel</small></span></a>'
+        "</div>"
+        "</div></div>"
     )
     faqs = [
         ("How do I place an order?",
@@ -729,7 +797,7 @@ def notfound_content():
 # Store seed (the dashboard edits data/store.json; it is only seeded once)
 # ---------------------------------------------------------------------------
 DEFAULT_HERO = {
-    "eyebrow": "Royal Classic Luxury \u00b7 Lagos, Nigeria",
+    "eyebrow": "Royal Classic Luxury \u00b7 Ibadan, Nigeria",
     "title1": "Timeless Elegance.",
     "title2": "Beautifully Yours.",
     "lead": "Discover exquisite jewellery and beautiful accessories that celebrate your style, confidence and individuality \u2014 thoughtfully selected to bring a little luxury to every day.",
@@ -813,9 +881,9 @@ def build():
 
     pages = [
         dict(rel="index.html", title="AMRITE COLLECTIONS \u2014 Elegance Within Your Reach",
-             desc="Amrite Collections \u2014 royal classic luxury jewellery and fashion accessories. Necklaces, earrings, bracelets, bangles, rings, wristwatches, perfumes, brooches and more.",
+             desc="Amrite Collections \u2014 royal classic luxury jewellery and fashion accessories in Ibadan, Nigeria. Necklaces, earrings, bracelets, bangles, rings, wristwatches, perfumes, brooches and more.",
              page_id="home", active="home", content=home_content(),
-             extra_head='<link rel="preload" as="image" href="assets/img/hero-model.webp" fetchpriority="high">\n'),
+             extra_head='<link rel="preload" as="image" href="assets/img/products/p03.webp" fetchpriority="high">\n'),
         dict(rel="shop.html", title="Shop All Pieces \u2014 AMRITE COLLECTIONS",
              desc="Shop jewellery and fashion accessories at Amrite Collections. Filter necklaces, earrings, bracelets, bangles, rings, wristwatches, perfumes, brooches and fashion accessories.",
              page_id="shop", active="shop", content=shop_content()),
@@ -853,7 +921,7 @@ def build():
              desc="Discover the Amrite Collections story and philosophy \u2014 timeless jewellery and fashion accessories, elegance within your reach.",
              page_id="about", active="about", content=about_content()),
         dict(rel="contact.html", title="Contact Us \u2014 AMRITE COLLECTIONS",
-             desc="Contact Amrite Collections on WhatsApp for orders, styling advice and enquiries. Based in Lagos, Nigeria.",
+             desc="Contact Amrite Collections in Ibadan, Nigeria on WhatsApp, email or social media for orders, styling advice and enquiries.",
              page_id="contact", active="contact", content=contact_content()),
         dict(rel="cart.html", title="Shopping Bag \u2014 AMRITE COLLECTIONS",
              desc="Review your Amrite Collections shopping bag and proceed to checkout via WhatsApp.",

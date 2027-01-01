@@ -1,8 +1,16 @@
 # -*- coding: utf-8 -*-
 """Amrite Collections — shared HTML shell (sprite, header, footer, overlays)."""
-from site_data import WHATSAPP_URL, CATEGORIES, PRICE
+from site_data import (
+    WHATSAPP_URL, CATEGORIES, PRICE, EMAIL, LOCATION, MAPS_URL,
+    INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL, TELEGRAM_URL,
+)
 
-V = "20261231a"
+V = "20270101a"
+
+
+def attr(value):
+    return (str(value).replace("&", "&amp;").replace('"', "&quot;")
+            .replace("<", "&lt;").replace(">", "&gt;"))
 
 ICONS = {
     "heart": '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
@@ -15,6 +23,8 @@ ICONS = {
     "chevron-down": '<path d="M5 9l7 7 7-7"/>',
     "instagram": '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>',
     "facebook": '<path d="M17 2h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    "tiktok": '<path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.1v12.2a2.5 2.5 0 1 1-1.79-2.4V9.6a5.7 5.7 0 1 0 4.89 5.65V8.74a7.2 7.2 0 0 0 4.21 1.35V6.94a4.3 4.3 0 0 1-3.15-1.12z"/>',
+    "telegram": '<path d="M21.6 4.3 18.5 19c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.2L18.7 5c.4-.4-.1-.6-.7-.2L6.3 12.5 1.4 11c-1.1-.3-1.1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.4 1.3z"/>',
     "x-social": '<path d="M4 4l16 16M20 4 4 20"/>',
     "diamond": '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M10 3 8 9l4 12 4-12-2-6"/>',
     "crown": '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><path d="M5 21h14"/>',
@@ -68,7 +78,7 @@ def sprite():
 def brand(href="index.html", emblem_cls="brand__emblem", emblem_size=58):
     return (
         '<a class="brand" href="%s" aria-label="Amrite Collections — Home">'
-        '<img class="%s" src="assets/brand/amrite-logo-round.png" alt="Amrite Collections emblem logo" width="%d" height="%d">'
+        '<img class="%s" src="assets/brand/amrite-logo.webp" alt="Amrite Collections logo" width="%d" height="%d">'
         '<span class="brand__text"><span class="brand__name">AMRITE</span><span class="brand__sub">Collections</span></span>'
         '</a>' % (href, emblem_cls, emblem_size, emblem_size)
     )
@@ -181,10 +191,17 @@ def footer():
     ]
     exp = "".join('<li><a href="%s">%s</a></li>' % (h, l) for l, h in explore)
     cats = "".join('<li><a href="collections.html#%s">%s</a></li>' % (c["slug"], c["name"]) for c in CATEGORIES)
-    social_spans = (
-        '<span class="footer__social" role="img" aria-label="Instagram — launching soon" title="Instagram — launching soon">' + icon("instagram") + "</span>"
-        '<span class="footer__social" role="img" aria-label="Facebook — launching soon" title="Facebook — launching soon">' + icon("facebook") + "</span>"
-        '<span class="footer__social" role="img" aria-label="X — launching soon" title="X — launching soon">' + icon("x-social") + "</span>"
+    socials = [
+        ("Instagram", "instagram", INSTAGRAM_URL),
+        ("Facebook", "facebook", FACEBOOK_URL),
+        ("TikTok", "tiktok", TIKTOK_URL),
+        ("Telegram", "telegram", TELEGRAM_URL),
+        ("Google Maps", "pin", MAPS_URL),
+    ]
+    social_spans = "".join(
+        '<a class="footer__social" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Amrite Collections on %s" title="%s">%s</a>'
+        % (attr(url), name, name, icon(ico))
+        for name, ico, url in socials
     )
     return (
         '<footer class="site-footer" aria-label="Footer">'
@@ -195,14 +212,15 @@ def footer():
         + '<p class="footer__tagline">Elegance Within Your Reach.</p>'
         + '<p class="footer__about">Royal classic jewellery and fashion accessories for the woman who loves to shine — quietly, confidently, beautifully.</p>'
         + '<div class="footer__socials">' + social_spans + "</div>"
-        + '<p class="footer__socials-note">Official social profiles launching soon</p>'
+        + '<p class="footer__socials-note">Follow our boutique on social media</p>'
         + "</div>"
         '<div class="footer__col"><h4 class="footer__title">Explore</h4><ul class="footer__links">' + exp + "</ul></div>"
         '<div class="footer__col"><h4 class="footer__title">Collections</h4><ul class="footer__links">' + cats + "</ul></div>"
         '<div class="footer__col footer__col--contact"><h4 class="footer__title">Stay in Touch</h4>'
         '<div class="footer__contact">'
         '<div class="footer__contact-item">' + icon("whatsapp") + '<div><a href="%s" target="_blank" rel="noopener noreferrer">+234 816 888 4379</a><small>WhatsApp ordering &amp; enquiries</small></div></div>' % WHATSAPP_URL
-        + '<div class="footer__contact-item">' + icon("pin") + '<div>Lagos, Nigeria<small>Delivery arranged via WhatsApp</small></div></div>'
+        + '<div class="footer__contact-item">' + icon("pin") + '<div><a href="%s" target="_blank" rel="noopener noreferrer">%s</a><small>Open in Google Maps</small></div></div>' % (attr(MAPS_URL), attr(LOCATION))
+        + '<div class="footer__contact-item">' + icon("mail") + '<div><a href="mailto:%s">%s</a><small>Email us anytime</small></div></div>' % (attr(EMAIL), attr(EMAIL))
         + "</div>"
         '<form class="newsletter" data-wa-form data-wa-prefix="Hello Amrite Collections, please add me to your newsletter list.">'
         '<label class="sr-only" for="newsletter-email">Email address</label>'
@@ -258,7 +276,7 @@ def page(*, title, desc, page_id, content, active="", extra_head="", body_class=
         '<meta property="og:description" content="%s">\n'
         '<meta property="og:type" content="website">\n'
         '<link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon.png">\n'
-        '<link rel="apple-touch-icon" href="assets/brand/favicon.png">\n'
+        '<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">\n'
         '<script>document.documentElement.classList.add("js");</script>\n'
         "%s%s</head>\n"
         '<body data-page="%s"%s>\n'

@@ -9,9 +9,11 @@
   "WHATSAPP_URL": "https://wa.me/2348168884379",
   "SITE_URL": "https://amritecollections.vercel.app",
   "SOCIAL_LINKS": {
-    "instagram": "",
-    "facebook": "",
-    "x": ""
+    "instagram": "https://www.instagram.com/amrite_glam?avpt=NDFtMTN3Z2RzajNj",
+    "facebook": "https://www.facebook.com/share/1ACEQpESyu/",
+    "tiktok": "https://www.tiktok.com/@ajustlawyer?_r=1&_t=ZN-9CiFewrZ1Ak",
+    "telegram": "https://t.me/Amrjewel/938",
+    "maps": "https://maps.app.goo.gl/Z6TRftWig9xi2At28?g_st=ac"
   },
   "PRICE_PLACEHOLDER": "₦00,000",
   "CATEGORIES": [
@@ -486,7 +488,7 @@
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
     "hero": {
-      "eyebrow": "Royal Classic Luxury · Lagos, Nigeria",
+      "eyebrow": "Royal Classic Luxury · Ibadan, Nigeria",
       "title1": "Timeless Elegance.",
       "title2": "Beautifully Yours.",
       "lead": "Discover exquisite jewellery and beautiful accessories that celebrate your style, confidence and individuality — thoughtfully selected to bring a little luxury to every day.",

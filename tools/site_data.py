@@ -6,7 +6,20 @@ WHATSAPP_URL = "https://wa.me/" + WHATSAPP_NUMBER
 SITE_URL = "https://amritecollections.vercel.app"
 PRICE = "\u20a600,000"
 
-SOCIAL_LINKS = {"instagram": "", "facebook": "", "x": ""}
+EMAIL = "ohonsbaby@gmail.com"
+LOCATION = "Ibadan, Nigeria"
+MAPS_URL = "https://maps.app.goo.gl/Z6TRftWig9xi2At28?g_st=ac"
+INSTAGRAM_URL = "https://www.instagram.com/amrite_glam?avpt=NDFtMTN3Z2RzajNj"
+FACEBOOK_URL = "https://www.facebook.com/share/1ACEQpESyu/"
+TIKTOK_URL = "https://www.tiktok.com/@ajustlawyer?_r=1&_t=ZN-9CiFewrZ1Ak"
+TELEGRAM_URL = "https://t.me/Amrjewel/938"
+SOCIAL_LINKS = {
+    "instagram": INSTAGRAM_URL,
+    "facebook": FACEBOOK_URL,
+    "tiktok": TIKTOK_URL,
+    "telegram": TELEGRAM_URL,
+    "maps": MAPS_URL,
+}
 
 CATEGORIES = [
     {
