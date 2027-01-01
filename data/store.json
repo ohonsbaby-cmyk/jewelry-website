@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:09:58.021Z",
+  "updatedAt": "2027-01-01T11:11:26.461Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -138,39 +138,6 @@
         "necklaces"
       ],
       "updatedAt": "2027-01-01T11:09:58.021Z"
-    },
-    {
-      "id": "p01",
-      "name": "Product Name Placeholder 01",
-      "category": "necklaces",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "bestseller"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Gold-tone necklace set arranged on a soft white surface — placeholder product photography",
-      "keywords": [
-        "necklace",
-        "necklaces",
-        "gold",
-        "chain",
-        "pendant",
-        "layer",
-        "set"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p01.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p01.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
     },
     {
       "id": "p02",
