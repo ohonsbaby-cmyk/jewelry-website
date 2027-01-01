@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:00:53.913Z",
+  "updatedAt": "2027-01-01T13:04:12.250Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -106,6 +106,42 @@
     }
   ],
   "products": [
+    {
+      "id": "p19",
+      "createdAt": "2027-01-01T13:04:12.250Z",
+      "name": "Quality Earrings",
+      "category": "earrings",
+      "price": 5500,
+      "oldPrice": 0,
+      "stock": 10,
+      "status": "available",
+      "tags": [
+        "new"
+      ],
+      "description": "",
+      "alt": "Quality Earrings — product photograph",
+      "media": [
+        {
+          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-myd0872w-131db83705-lg.webp",
+          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-myd0872w-131db83705-sm.webp"
+        },
+        {
+          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-myd0872x-74450c5517-lg.webp",
+          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-myd0872x-74450c5517-sm.webp"
+        },
+        {
+          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-myd0872y-8e6270c28d-lg.webp",
+          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-myd0872y-8e6270c28d-sm.webp"
+        }
+      ],
+      "image": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-myd0872w-131db83705-lg.webp",
+      "imageSm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-myd0872w-131db83705-sm.webp",
+      "keywords": [
+        "quality",
+        "earrings"
+      ],
+      "updatedAt": "2027-01-01T13:04:12.250Z"
+    },
     {
       "id": "p18",
       "createdAt": "2027-01-01T13:00:53.913Z",
