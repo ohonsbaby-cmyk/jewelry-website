@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T10:42:35.156Z",
+  "updatedAt": "2027-01-01T11:09:58.021Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -111,6 +111,34 @@
     }
   ],
   "products": [
+    {
+      "id": "p17",
+      "createdAt": "2027-01-01T11:09:58.021Z",
+      "name": "Earrings",
+      "category": "necklaces",
+      "price": 5500,
+      "oldPrice": 0,
+      "stock": 10,
+      "status": "available",
+      "tags": [
+        "new"
+      ],
+      "description": "",
+      "alt": "Earrings — product photograph",
+      "media": [
+        {
+          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycw5abp-5632de3fc4-lg.webp",
+          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycw5abp-5632de3fc4-sm.webp"
+        }
+      ],
+      "image": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycw5abp-5632de3fc4-lg.webp",
+      "imageSm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycw5abp-5632de3fc4-sm.webp",
+      "keywords": [
+        "earrings",
+        "necklaces"
+      ],
+      "updatedAt": "2027-01-01T11:09:58.021Z"
+    },
     {
       "id": "p01",
       "name": "Product Name Placeholder 01",
