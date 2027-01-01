@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T10:04:48.451Z",
+  "updatedAt": "2027-01-01T10:34:55.820Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -111,6 +111,38 @@
     }
   ],
   "products": [
+    {
+      "id": "p17",
+      "createdAt": "2027-01-01T10:34:55.820Z",
+      "name": "Live Repro One Photo (temporary)",
+      "category": "necklaces",
+      "price": 45000,
+      "oldPrice": 0,
+      "stock": 4,
+      "status": "available",
+      "tags": [
+        "new"
+      ],
+      "description": "Temporary reproducibility check.",
+      "alt": "Temporary photo",
+      "media": [
+        {
+          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuw897-694d64e96b-lg.webp",
+          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuw897-694d64e96b-sm.webp"
+        }
+      ],
+      "image": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuw897-694d64e96b-lg.webp",
+      "imageSm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuw897-694d64e96b-sm.webp",
+      "keywords": [
+        "live",
+        "repro",
+        "one",
+        "photo",
+        "(temporary)",
+        "necklaces"
+      ],
+      "updatedAt": "2027-01-01T10:34:55.820Z"
+    },
     {
       "id": "p01",
       "name": "Product Name Placeholder 01",
