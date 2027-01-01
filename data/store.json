@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T10:04:43.599Z",
+  "updatedAt": "2027-01-01T10:04:48.451Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -111,37 +111,6 @@
     }
   ],
   "products": [
-    {
-      "id": "p17",
-      "createdAt": "2027-01-01T10:04:43.599Z",
-      "name": "Live Check Pendant (temporary)",
-      "category": "necklaces",
-      "price": 125000,
-      "oldPrice": 0,
-      "stock": 3,
-      "status": "available",
-      "tags": [
-        "new"
-      ],
-      "description": "Temporary product created by the go-live check; safe to delete.",
-      "alt": "Temporary test image",
-      "media": [
-        {
-          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycttdxr-d54598c888-lg.png",
-          "sm": ""
-        }
-      ],
-      "image": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycttdxr-d54598c888-lg.png",
-      "imageSm": "",
-      "keywords": [
-        "live",
-        "check",
-        "pendant",
-        "(temporary)",
-        "necklaces"
-      ],
-      "updatedAt": "2027-01-01T10:04:43.599Z"
-    },
     {
       "id": "p01",
       "name": "Product Name Placeholder 01",
