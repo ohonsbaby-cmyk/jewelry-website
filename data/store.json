@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:15:47.272Z",
+  "updatedAt": "2027-01-01T11:15:53.804Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -163,40 +163,6 @@
         }
       ],
       "image": "assets/img/products/p11.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
-    },
-    {
-      "id": "p14",
-      "name": "Product Name Placeholder 14",
-      "category": "bangles",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "bestseller",
-        "sale"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Gold-tone bangle with light stones presented in a jewellery box — placeholder product photography",
-      "keywords": [
-        "bangle",
-        "bangles",
-        "bracelet",
-        "gold",
-        "crystal",
-        "gift",
-        "box"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p14.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p14.webp",
       "imageSm": "",
       "createdAt": "2026-12-31T00:00:00.000Z",
       "updatedAt": "2026-12-31T00:00:00.000Z"
