@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:14:51.983Z",
+  "updatedAt": "2027-01-01T11:14:57.802Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -30,7 +30,6 @@
       "imageSm": ""
     },
     "featured": [
-      "p06",
       "p07",
       "p08"
     ]
@@ -167,38 +166,6 @@
         }
       ],
       "image": "assets/img/products/p04.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
-    },
-    {
-      "id": "p06",
-      "name": "Product Name Placeholder 06",
-      "category": "rings",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "bestseller"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Gold-tone ring with a clear stone on a white display pedestal — placeholder product photography",
-      "keywords": [
-        "ring",
-        "rings",
-        "gold",
-        "stone",
-        "solitaire",
-        "gem"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p06.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p06.webp",
       "imageSm": "",
       "createdAt": "2026-12-31T00:00:00.000Z",
       "updatedAt": "2026-12-31T00:00:00.000Z"
