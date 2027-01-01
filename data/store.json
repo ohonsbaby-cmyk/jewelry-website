@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:15:53.804Z",
+  "updatedAt": "2027-01-01T11:16:02.922Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -196,39 +196,6 @@
         }
       ],
       "image": "assets/img/products/p15.webp",
-      "imageSm": "",
-      "createdAt": "2026-12-31T00:00:00.000Z",
-      "updatedAt": "2026-12-31T00:00:00.000Z"
-    },
-    {
-      "id": "p16",
-      "name": "Product Name Placeholder 16",
-      "category": "wristwatches",
-      "price": 0,
-      "oldPrice": 0,
-      "tags": [
-        "new"
-      ],
-      "status": "available",
-      "stock": 12,
-      "description": "Placeholder product description. The final story for this piece — its inspiration, materials, sizing and styling notes — will be added here once the catalogue is ready.",
-      "alt": "Gold-tone wristwatch styled with gold bead strands on a warm tray — placeholder product photography",
-      "keywords": [
-        "watch",
-        "watches",
-        "wristwatch",
-        "wristwatches",
-        "gold",
-        "bead",
-        "classic"
-      ],
-      "media": [
-        {
-          "lg": "assets/img/products/p16.webp",
-          "sm": ""
-        }
-      ],
-      "image": "assets/img/products/p16.webp",
       "imageSm": "",
       "createdAt": "2026-12-31T00:00:00.000Z",
       "updatedAt": "2026-12-31T00:00:00.000Z"
