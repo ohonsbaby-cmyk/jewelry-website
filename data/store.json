@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T10:35:10.430Z",
+  "updatedAt": "2027-01-01T10:35:17.575Z",
   "settings": {
     "announcement": "Royal classic jewellery & accessories",
     "lowStockThreshold": 3,
@@ -111,52 +111,6 @@
     }
   ],
   "products": [
-    {
-      "id": "p17",
-      "createdAt": "2027-01-01T10:35:10.430Z",
-      "name": "Live Repro Five Photos (temporary)",
-      "category": "earrings",
-      "price": 60000,
-      "oldPrice": 0,
-      "stock": 2,
-      "status": "available",
-      "tags": [],
-      "description": "Temporary reproducibility check with five photos.",
-      "alt": "Temporary photos",
-      "media": [
-        {
-          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjiy-dd66e5fe0b-lg.webp",
-          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjiy-dd66e5fe0b-sm.webp"
-        },
-        {
-          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjiz-e3d3f9087d-lg.webp",
-          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjiz-e3d3f9087d-sm.webp"
-        },
-        {
-          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjj0-3a9c204b0c-lg.webp",
-          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjj0-3a9c204b0c-sm.webp"
-        },
-        {
-          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjj1-c38033d15c-lg.webp",
-          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjj1-c38033d15c-sm.webp"
-        },
-        {
-          "lg": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjj2-718c681b1a-lg.webp",
-          "sm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjj2-718c681b1a-sm.webp"
-        }
-      ],
-      "image": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjiy-dd66e5fe0b-lg.webp",
-      "imageSm": "https://raw.githubusercontent.com/ohonsbaby-cmyk/jewelry-website/main/assets/uploads/prod-mycuwjiy-dd66e5fe0b-sm.webp",
-      "keywords": [
-        "live",
-        "repro",
-        "five",
-        "photos",
-        "(temporary)",
-        "earrings"
-      ],
-      "updatedAt": "2027-01-01T10:35:10.430Z"
-    },
     {
       "id": "p01",
       "name": "Product Name Placeholder 01",
